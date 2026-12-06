@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pokémon TCG Resume - Xiaoman Zhang</title>
+  <title>Pokémon TCG Lebenslauf - Xiaoman Zhang</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
@@ -11,31 +12,34 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600;700&display=swap');
 
-    .font-orbitron { font-family: 'Orbitron', sans-serif; }
-    .font-sans { font-family: 'Inter', sans-serif; }
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .font-sans {
+      font-family: 'Inter', sans-serif;
+    }
 
     /* Holographic Card Effect */
     .card-container {
       perspective: 1000px;
     }
-    
+
     .pokemon-card {
       transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
       transform-style: preserve-3d;
       background: linear-gradient(135deg, #ffe066 0%, #f59e0b 35%, #d97706 100%);
       border: 12px solid #fef08a;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 25px rgba(245, 158, 11, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(245, 158, 11, 0.4);
     }
 
     .holo-overlay {
-      background: linear-gradient(
-        115deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.4) 40%,
-        rgba(255, 0, 128, 0.2) 60%,
-        rgba(0, 255, 255, 0.3) 80%,
-        transparent 100%
-      );
+      background: linear-gradient(115deg,
+          transparent 20%,
+          rgba(255, 255, 255, 0.4) 40%,
+          rgba(255, 0, 128, 0.2) 60%,
+          rgba(0, 255, 255, 0.3) 80%,
+          transparent 100%);
       background-size: 200% 200%;
       opacity: 0.6;
       pointer-events: none;
@@ -55,7 +59,8 @@
       }
 
       /* Gesamten Body im Druck auf ATS-Dunkelblau setzen */
-      html, body {
+      html,
+      body {
         background-color: #0f172a !important;
         color: #f8fafc !important;
         padding: 0 !important;
@@ -77,6 +82,23 @@
         height: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
+      }
+
+      #ats-view>header {
+        display: block !important;
+        visibility: visible !important;
+        height: auto !important;
+      }
+
+      #ats-view .email-toggle {
+        display: none !important;
+      }
+
+      #ats-view .email-address,
+      #ats-view .email-address.hidden {
+        display: inline !important;
+        visibility: visible !important;
+        height: auto !important;
       }
 
       /* Main-Container für den Druck zurücksetzen */
@@ -144,42 +166,54 @@
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-amber-500 selection:text-black">
+
+<body
+  class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-amber-500 selection:text-black">
 
   <!-- Top Navigation & Controls -->
   <header class="no-print sticky top-0 z-50 bg-slate-900/90 backdrop-blur border-b border-amber-500/30 px-4 py-3">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-black font-extrabold text-xl shadow-lg shadow-amber-500/30">
+        <div
+          class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-black font-extrabold text-xl shadow-lg shadow-amber-500/30">
           ⚡
         </div>
         <div>
           <h1 class="font-orbitron font-bold text-lg text-amber-400 tracking-wide">XIAOMAN ZHANG</h1>
-          <p class="text-xs text-slate-400">Senior Product Owner & Technical Project Manager | Data, AI & Enterprise Platforms • Level 6+ XP</p>
+          <p class="text-xs text-slate-400"><span id="role-title">Senior Product Owner &amp; Technical Project Manager | Data, AI &amp; Enterprise Platforms</span> • Level 6+ XP</p>
         </div>
       </div>
 
       <!-- Mode Switcher Tabs -->
       <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700">
-        <button id="btn-card-mode" onclick="switchMode('card')" class="px-4 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all duration-200 bg-amber-500 text-black shadow cursor-pointer">
+        <button id="btn-card-mode" onclick="switchMode('card')"
+          class="px-4 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all duration-200 bg-amber-500 text-black shadow cursor-pointer">
           <i class="fa-solid fa-id-card mr-1.5"></i> Pokémon Card
         </button>
-        <button id="btn-ats-mode" onclick="switchMode('ats')" class="px-4 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:text-white transition-all duration-200 cursor-pointer">
+        <button id="btn-ats-mode" onclick="switchMode('ats')"
+          class="px-4 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:text-white transition-all duration-200 cursor-pointer">
           <i class="fa-solid fa-file-lines mr-1.5"></i> ATS
         </button>
       </div>
 
       <!-- Quick Action Buttons -->
       <div class="flex items-center space-x-2">
-        <button onclick="printCV()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700 flex items-center gap-2 transition hover:border-amber-500 cursor-pointer">
+        <button onclick="printCV()"
+          class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700 flex items-center gap-2 transition hover:border-amber-500 cursor-pointer">
           <i class="fa-solid fa-print"></i> PDF / Drucken
         </button>
-        <button onclick="copyATSText()" class="px-3 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 text-xs font-medium rounded-lg border border-amber-500/30 flex items-center gap-2 cursor-pointer">
+        <button onclick="copyATSText(this)"
+          class="px-3 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 text-xs font-medium rounded-lg border border-amber-500/30 flex items-center gap-2 cursor-pointer">
           <i class="fa-solid fa-copy"></i> Text kopieren
         </button>
-        <div class="flex items-center bg-slate-800 p-1 rounded-lg border border-slate-700" aria-label="Language switcher">
-          <button id="btn-de" onclick="setLanguage('de')" class="px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-black cursor-pointer" aria-pressed="true">DE</button>
-          <button id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded text-xs font-bold text-slate-300 hover:text-white cursor-pointer" aria-pressed="false">EN</button>
+        <div class="flex items-center bg-slate-800 p-1 rounded-lg border border-slate-700"
+          aria-label="Language switcher">
+          <button id="btn-de" onclick="setLanguage('de')"
+            class="px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-black cursor-pointer"
+            aria-pressed="true">DE</button>
+          <button id="btn-en" onclick="setLanguage('en')"
+            class="px-2.5 py-1 rounded text-xs font-bold text-slate-300 hover:text-white cursor-pointer"
+            aria-pressed="false">EN</button>
         </div>
       </div>
     </div>
@@ -188,16 +222,25 @@
   <main class="max-w-6xl mx-auto p-4 md:p-8">
 
     <!-- SEARCH & FILTER BAR FOR RECRUITERS -->
-    <div class="no-print mb-8 bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+    <div
+      class="no-print mb-8 bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
       <div class="relative w-full md:w-96">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-sm"></i>
-        <input type="text" id="skill-search" onkeyup="filterKeywords()" placeholder="Skill oder Tool suchen (z.B. Camunda, Jira, Python)..." class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500 transition">
+        <input type="text" id="skill-search" onkeyup="filterKeywords()"
+          placeholder="Skill oder Tool suchen (z.B. Camunda, Jira, Python)..."
+          class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500 transition">
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span id="quick-stats-label" class="text-slate-400 font-medium">Quick Stats:</span>
-        <span id="quick-stat-experience" class="px-2.5 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-300 rounded-full font-mono">6+ Jahre PO XP</span>
-        <span id="quick-stat-systems" class="px-2.5 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-300 rounded-full font-mono">80 ➔ 10+ System Reduzierung</span>
-        <span id="quick-stat-certification" class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-full font-mono">PSM II Certified</span>
+        <span id="quick-stat-experience"
+          class="px-2.5 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-300 rounded-full font-mono">6+ Jahre
+          PO &amp; PM XP</span>
+        <span id="quick-stat-systems"
+          class="px-2.5 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-300 rounded-full font-mono">80 ➔ 10+
+          Systemreduzierung</span>
+        <span id="quick-stat-certification"
+          class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-full font-mono">PSM
+          II zertifiziert</span>
       </div>
     </div>
 
@@ -206,10 +249,11 @@
     <!-- ========================================================================= -->
     <div id="card-view" class="pokemon-card-wrapper transition-all duration-300">
       <div class="card-container flex justify-center items-center py-4">
-        
+
         <!-- THE CARD CONTAINER -->
-        <div id="tilted-card" class="pokemon-card relative w-full max-w-2xl rounded-3xl p-5 md:p-7 text-slate-900 overflow-hidden select-none">
-          
+        <div id="tilted-card"
+          class="pokemon-card relative w-full max-w-2xl rounded-3xl p-5 md:p-7 text-slate-900 overflow-hidden select-none">
+
           <!-- Holographic Overlay -->
           <div id="holo" class="holo-overlay absolute inset-0 rounded-3xl"></div>
 
@@ -217,34 +261,41 @@
           <div class="flex justify-between items-start border-b-4 border-amber-700/40 pb-3 mb-4">
             <div>
               <div class="flex items-center gap-2">
-                <span id="card-stage" class="text-xs font-bold uppercase tracking-widest text-amber-900/80">Stage 2 • Senior Evolution</span>
-                <span class="text-[10px] bg-amber-950 text-amber-200 px-2 py-0.5 rounded-full font-mono font-bold">PO-CARD #001</span>
+                <span id="card-stage" class="text-xs font-bold uppercase tracking-widest text-amber-900/80">Entwicklungsstufe 2 •
+                  Senior-Evolution</span>
+                <span
+                  class="text-[10px] bg-amber-950 text-amber-200 px-2 py-0.5 rounded-full font-mono font-bold">PO-CARD
+                  #001</span>
               </div>
               <h2 class="font-orbitron text-2xl md:text-3xl font-black text-slate-950 tracking-tight">XIAOMAN ZHANG</h2>
-              <p class="text-xs font-extrabold text-amber-900">Senior Product Owner & Technical Project Manager | Data, AI & Enterprise Platforms</p>
+              <p class="text-xs font-extrabold text-amber-900" data-role-title></p>
             </div>
             <div class="text-right flex items-center gap-2">
               <span class="text-xs font-black text-amber-900">HP</span>
               <span class="font-orbitron text-3xl font-black text-red-700 tracking-tight">600</span>
-              <div class="w-8 h-8 rounded-full bg-amber-400 border-2 border-amber-800 flex items-center justify-center text-lg font-bold shadow-md">
+              <div
+                class="w-8 h-8 rounded-full bg-amber-400 border-2 border-amber-800 flex items-center justify-center text-lg font-bold shadow-md">
                 ⚡
               </div>
             </div>
           </div>
 
           <!-- CARD ARTWORK / HERO IMAGE FRAME -->
-          <div class="relative bg-gradient-to-b from-amber-100 to-yellow-200 border-4 border-amber-300/80 rounded-2xl p-4 mb-4 shadow-inner">
+          <div
+            class="relative bg-gradient-to-b from-amber-100 to-yellow-200 border-4 border-amber-300/80 rounded-2xl p-4 mb-4 shadow-inner">
             <div class="flex flex-col md:flex-row items-center gap-4">
-              <div class="w-32 h-32 md:w-36 md:h-36 rounded-2xl overflow-hidden border-4 border-amber-500 shadow-md bg-amber-100 flex-shrink-0 relative group">
-                <!-- Primary Image: Fallback to Official Pikachu Artwork -->
-                <img src="yeah.jpg">
-                <div id="card-image-label" class="absolute bottom-0 inset-x-0 bg-black/70 text-[10px] text-amber-300 text-center py-0.5 font-mono">Product Owner</div>
+              <div
+                class="w-32 h-32 md:w-36 md:h-36 rounded-2xl overflow-hidden border-4 border-amber-500 shadow-md bg-amber-100 flex-shrink-0 relative group">
+                <img src="yeah.jpg" alt="Xiaoman Zhang" class="w-full h-full object-cover">
               </div>
 
               <div class="flex-1 space-y-2 text-xs">
                 <div class="bg-amber-50/80 p-2.5 rounded-xl border border-amber-300 text-slate-800">
-                  <span class="font-bold text-amber-900 block mb-0.5"><i class="fa-solid fa-compass mr-1"></i> TRAINER PROFIL:</span>
-                <span id="trainer-profile-text">Senior Product Owner & Technical Project Manager mit über 6 Jahren Erfahrung in der Steuerung, Skalierung und Migration komplexer B2B-Plattformen in regulierten Märkten. Mit meinem Fundament in Wirtschaftsmathematik (B.Sc., TU Berlin) verbinde ich End-to-End-Projekt- und Produktsteuerung, Prozessoptimierung (BPMN) sowie daten- und KI-gestützte Automatisierung (SQL, Python, Copilot Studio). Ich agiere als analytische Schnittstelle zwischen Business, Engineering und Data/ML-Teams – erfahren in der Führung internationaler, multikultureller Teams und pragmatisch im Einsatz von AI-Prototyping für schnelle, messbare Outcomes.</span>
+                  <span class="font-bold text-amber-900 block mb-0.5"><i class="fa-solid fa-compass mr-1"></i> TRAINER
+                    PROFIL:</span>
+                  <span id="trainer-profile-text">
+                    Senior Product Owner &amp; Technical Project Manager (6+ Jahre XP) für komplexe B2B-Plattformen und Migrationen. Verbindet E2E-Steuerung, BPMN sowie Data-, Low-Code- &amp; KI-Automatisierung (SQL, Python, Power Automate, Copilot Studio) – stark als Brücke zwischen Business, Dev &amp; Low-Code-Teams sowie im Servant Leadership internationaler Teams im Wandel.
+                  </span>
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-[11px] font-bold">
                   <div class="bg-amber-200/80 px-2 py-1 rounded border border-amber-400 text-amber-950">
@@ -263,38 +314,49 @@
             <!-- Ability 1 -->
             <div class="bg-amber-100/90 border-2 border-amber-400 rounded-xl p-2.5 shadow-sm">
               <div class="flex items-center gap-2 mb-1">
-                <span class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">Ability</span>
-                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Discovery & Pain-Point Alchemy</h3>
+                <span
+                  class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">Fähigkeit</span>
+                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Discovery &amp; Pain-Point
+                  Alchemy</h3>
               </div>
               <p class="text-xs text-slate-800 leading-relaxed">
-                <span class="card-ability-text">Verwandelt komplexe Nutzer- und Fachbereichsschmerzpunkte über gezielte Discovery-Workshops und Rapid Figma-Prototyping in validierte MVP-Architekturen mit messbarem Geschäftswert.</span>
+                <span class="card-ability-text">Verwandelt komplexe Nutzer- und Fachbereichsschmerzpunkte über gezielte
+                  Discovery-Workshops und Rapid Prototyping in validierte MVP-Architekturen mit messbarem
+                  Geschäftswert.</span>
               </p>
             </div>
 
             <!-- Ability 2 -->
             <div class="bg-amber-100/90 border-2 border-amber-400 rounded-xl p-2.5 shadow-sm">
               <div class="flex items-center gap-2 mb-1">
-                <span class="bg-purple-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">Ability</span>
-                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Data & AI Workflow Fusion</h3>
+                <span
+                  class="bg-purple-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">Fähigkeit</span>
+                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Data &amp; AI Workflow Fusion
+                </h3>
               </div>
               <p class="text-xs text-slate-800 leading-relaxed">
-                <span class="card-ability-text">Verbindet quantitative Datenmodelle (Wirtschaftsmathematik, SQL mit Copilot, Metabase) und Vibe Coding zum Bau schneller Web-MVPs und fundierter datengetriebener Roadmap-Entscheidungen.</span>
+                <span class="card-ability-text">Verbindet quantitative Datenmodelle (Wirtschaftsmathematik, SQL mit
+                  Copilot, Metabase), Low-Code-Automatisierung (Power Automate, Copilot Studio) und AI-Assisted
+                  Prototyping (Vibe Coding) für schnelle Web-MVPs und datengetriebene Roadmap-Entscheidungen.</span>
               </p>
             </div>
           </div>
 
           <!-- ATTACKS & MAIN MOVES (EXPERIENCE) -->
           <div class="space-y-3 mb-5">
-            <h3 class="font-orbitron font-extrabold text-xs text-amber-950 tracking-wider uppercase border-b-2 border-amber-800/30 pb-1">
-              ⚔️ MAIN MOVES & EXPERIENCE
+            <h3
+              class="font-orbitron font-extrabold text-xs text-amber-950 tracking-wider uppercase border-b-2 border-amber-800/30 pb-1">
+              ⚔️ HAUPTATTACKEN &amp; ERFAHRUNG
             </h3>
 
             <!-- Attack 1: Zertificon -->
-            <div class="card-move bg-amber-50/90 p-3 rounded-xl border border-amber-300 shadow-sm hover:border-amber-500 transition">
+            <div
+              class="card-move bg-amber-50/90 p-3 rounded-xl border border-amber-300 shadow-sm hover:border-amber-500 transition">
               <div class="flex justify-between items-center mb-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-5 h-5 rounded-full bg-amber-400 text-xs flex items-center justify-center font-bold">⚡</span>
-                  <h4 class="font-bold text-sm text-slate-950">Multi-Tenant & E2E Certificate Unblock</h4>
+                  <span
+                    class="w-5 h-5 rounded-full bg-amber-400 text-xs flex items-center justify-center font-bold">⚡</span>
+                  <h4 class="font-bold text-sm text-slate-950">Multi-Tenant &amp; E2E-Zertifikatsfreischaltung</h4>
                 </div>
                 <span class="font-orbitron font-black text-lg text-amber-900">120 DMG</span>
               </div>
@@ -302,18 +364,20 @@
                 <strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)
               </p>
               <ul class="text-[11px] text-slate-800 space-y-0.5 list-disc list-inside">
-            <li>Reaktivierung blockierter Multi-Tenant-Projekte via 10+ Workshops & SugarCRM-Harmonisierung.</li>
-            <li>End-to-End-Ownership für Zertifikatstools; DARZ-Renewal-Prozess binnen 30 Tagen stabilisiert.</li>
-            <li>Konzeption der Telekom-API-Integration & Rapid UX-Prototyping mit Figma Make.</li>
+                <li>Reaktivierung blockierter Multi-Tenant-Projekte via 10+ Workshops &amp; SugarCRM-Harmonisierung.</li>
+                <li>End-to-End-Steuerung geschäftskritischer Zertifikatstools; DARZ-Renewal-Prozess binnen 30 Tagen stabilisiert.</li>
+                <li>Konzeption der Telekom-API-Integration &amp; Rapid UX-Prototyping mit Figma Make.</li>
               </ul>
             </div>
 
             <!-- Attack 2: BASF -->
-            <div class="card-move bg-amber-50/90 p-3 rounded-xl border border-amber-300 shadow-sm hover:border-amber-500 transition">
+            <div
+              class="card-move bg-amber-50/90 p-3 rounded-xl border border-amber-300 shadow-sm hover:border-amber-500 transition">
               <div class="flex justify-between items-center mb-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-5 h-5 rounded-full bg-blue-400 text-xs flex items-center justify-center font-bold">💧</span>
-                  <h4 class="font-bold text-sm text-slate-950">System Consolidation Blast (80 ➔ 10+)</h4>
+                  <span
+                    class="w-5 h-5 rounded-full bg-blue-400 text-xs flex items-center justify-center font-bold">💧</span>
+                  <h4 class="font-bold text-sm text-slate-950">Systemkonsolidierung (80 ➔ 10+)</h4>
                 </div>
                 <span class="font-orbitron font-black text-lg text-amber-900">150 DMG</span>
               </div>
@@ -322,18 +386,21 @@
               </p>
               <ul class="text-[11px] text-slate-800 space-y-0.5 list-disc list-inside">
                 <li>Systemlandschaft von 80 auf 10+ Systeme konsolidiert; Anwender-Pain-Points in BPMN (Camunda) überführt.</li>
-                <li>Vorbereitung von Toolwechseln: Eigenständige relationale Datenanalyse & Reports via SQL (mit Copilot).</li>
-                <li>Konzeption intelligenter First-Level-Support-Chatbots mit Microsoft Copilot Studio.</li>
-                <li>Agile & Global: Scrum-Wiedereinführung im internationalen Team (10 Nationalitäten, inkl. Kuala Lumpur) sowie Stakeholder-Alignment (u. a. Kuala Lumpur & Montevideo).</li>
-             </ul>
+                <li>Vorbereitung von Toolwechseln: Eigenständige relationale Datenanalyse &amp; Reports via SQL (mit Copilot).</li>
+                <li>Automatisierung &amp; KI: Produktive E-Mail-zu-Ticket-Pipeline (Power Automate) umgesetzt &amp; 1st-Level-Support-Chatbot (Copilot Studio, PoC) intern validiert.</li>
+                <li>Agile &amp; Global: Scrum-Wiedereinführung im internationalen Team (10 Nationalitäten, inkl. Kuala Lumpur) sowie Stakeholder-Alignment (u. a. Kuala Lumpur &amp; Montevideo).</li>
+                <li>Servant Leadership &amp; Hiring: Team fast 1 Jahr ohne Functional Manager durch Reorg &amp; 5 Abgänge stabilisiert, Migration abgeschlossen &amp; Recruiting mitgestaltet.</li>
+              </ul>
             </div>
 
             <!-- Attack 3: Zeppelin Lab • Dominion • .companion -->
-            <div class="card-move bg-amber-50/90 p-3 rounded-xl border border-amber-300 shadow-sm hover:border-amber-500 transition">
+            <div
+              class="card-move bg-amber-50/90 p-3 rounded-xl border border-amber-300 shadow-sm hover:border-amber-500 transition">
               <div class="flex justify-between items-center mb-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-5 h-5 rounded-full bg-red-400 text-xs flex items-center justify-center font-bold">🌐</span>
-                  <h4 class="font-bold text-sm text-slate-950">Data Pipelines & Agile Foundations</h4>
+                  <span
+                    class="w-5 h-5 rounded-full bg-red-400 text-xs flex items-center justify-center font-bold">🌐</span>
+                  <h4 class="font-bold text-sm text-slate-950">Datenpipelines &amp; agile Grundlagen</h4>
                 </div>
                 <span class="font-orbitron font-black text-lg text-amber-900">100 DMG</span>
               </div>
@@ -341,9 +408,9 @@
                 <strong>Zeppelin Lab • Dominion • .companion</strong> (2018 – 2021)
               </p>
               <ul class="text-[11px] text-slate-800 space-y-0.5 list-disc list-inside">
-                <li>Python-ETL-Pipelines & Metabase-Dashboards bei Zeppelin Lab aufgebaut.</li>
-                <li>Agiles Backlog-Management, User Stories & Jira-Workflows bei Dominion & .companion.</li>
-                <li>Schnittstellen-Alignment und agile Prozessetablierung von Grund auf.</li>
+                <li>Data Pipelines (Zeppelin Lab): Python-ETL-Automatisierung und Metabase-Dashboards zur Datenqualitätskontrolle aufgebaut.</li>
+                <li>Product Discovery (Dominion): Internes &amp; externes Stakeholder-Alignment sowie agiles Backlog-Management in Jira gesteuert.</li>
+                <li>Scrum-Einführung (.companion): Scrum, Jira &amp; Confluence im Data-Science-Team etabliert; Business-Anforderungen in Daten-Features übersetzt.</li>
               </ul>
             </div>
           </div>
@@ -351,47 +418,51 @@
           <!-- INVENTORY / SKILL STATS GRID -->
           <div class="bg-amber-200/90 rounded-2xl p-3 border-2 border-amber-400 mb-4">
             <h4 class="font-orbitron font-extrabold text-xs text-amber-950 mb-2 flex items-center gap-1.5">
-              🎒 INVENTORY & SKILL STATS
+              🎒 INVENTAR &amp; SKILL-WERTE
             </h4>
             <div class="grid grid-cols-2 gap-2 text-[11px]">
               <div class="card-inventory bg-white/80 p-2 rounded-lg border border-amber-300">
-                <strong class="text-amber-900 block">Agile & Discovery:</strong>
-                Product Discovery, User Stories, MVP-Scoping, Roadmap-Priorisierung
+                <strong class="text-amber-900 block">Product, Agile &amp; Delivery:</strong>
+                Scrum, Kanban, Agiles PM, Product Discovery, Servant Leadership, MVP-Scoping
               </div>
               <div class="card-inventory bg-white/80 p-2 rounded-lg border border-amber-300">
-                <strong class="text-amber-900 block">Data & Analytics:</strong>
-                Wirtschaftsmathematik, SQL, Metabase, Python (ETL), Single Source of Truth
+                <strong class="text-amber-900 block">Daten &amp; Analytics:</strong>
+                Wirtschaftsmathematik, SQL, Python (ETL), Metabase, Datenqualität, Single Source of Truth
               </div>
               <div class="card-inventory bg-white/80 p-2 rounded-lg border border-amber-300">
-                <strong class="text-amber-900 block">Plattform & Schnittstellen:</strong>
-                BPMN (Camunda), REST-API, Multi-Tenant, Systemkonsolidierung
+                <strong class="text-amber-900 block">Plattformen &amp; Workflows:</strong>
+                BPMN (Camunda), Workflow-Orchestrierung, REST-API, Multi-Tenant, Systemkonsolidierung
               </div>
               <div class="card-inventory bg-white/80 p-2 rounded-lg border border-amber-300">
-                <strong class="text-amber-900 block">AI, Tools & Lang:</strong>
-                Copilot Studio, Vibe Coding, Figma, Jira | DE & CN (Muttersprache), EN (C1)
+                <strong class="text-amber-900 block">KI, Low-Code &amp; Sprachen:</strong>
+                Low-Code/No-Code, Power Automate, Copilot Studio, AI-Prototyping, Jira | DE &amp; CN (Muttersprache), EN (C1)
               </div>
             </div>
           </div>
 
           <!-- CARD FOOTER / WEAKNESS / RETREAT -->
-          <div class="border-t-2 border-amber-800/40 pt-2 flex justify-between items-center text-[10px] font-bold text-amber-950">
+          <div
+            class="border-t-2 border-amber-800/40 pt-2 flex justify-between items-center text-[10px] font-bold text-amber-950">
             <div>
-              <span id="card-weakness-label">Weakness: </span>
-              <span id="card-weakness" class="bg-amber-300 px-1.5 py-0.5 rounded border border-amber-500">Silo-Denken ×2</span>
+              <span id="card-weakness-label">Schwäche: </span>
+              <span id="card-weakness" class="bg-amber-300 px-1.5 py-0.5 rounded border border-amber-500">Silo-Denken
+                ×2</span>
             </div>
             <div>
-              <span id="card-resistance-label">Resistance: </span>
-              <span id="card-resistance" class="bg-amber-300 px-1.5 py-0.5 rounded border border-amber-500">Scope Creep -30</span>
+              <span id="card-resistance-label">Resistenz: </span>
+              <span id="card-resistance" class="bg-amber-300 px-1.5 py-0.5 rounded border border-amber-500">Scope Creep
+                -30</span>
             </div>
             <div>
-              <span id="card-retreat-label">Retreat Cost: </span>
+              <span id="card-retreat-label">Rückzugskosten: </span>
               <span>⚡⚡</span>
             </div>
           </div>
 
           <!-- FLAVOR TEXT -->
           <p id="card-flavor" class="mt-2 text-[9px] text-amber-900/80 italic text-center">
-            "Ein extrem anpassungsfähiger Senior PO. Bekannt dafür, blockierte Projekte mit präziser Kommunikation und KI-Tools in Höchstgeschwindigkeit freizuschalten."
+            "Ein extrem anpassungsfähiger Senior PO. Bekannt dafür, blockierte Projekte mit präziser Kommunikation und
+            KI-Tools in Höchstgeschwindigkeit freizuschalten."
           </p>
 
         </div>
@@ -402,25 +473,35 @@
     <!-- VIEW 2: ATS & KI SCREENING MODE (CLEAN TEXT CV)                           -->
     <!-- ========================================================================= -->
     <div id="ats-view" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-10 shadow-2xl">
-      
+
       <!-- ATS HEADER -->
       <header class="border-b border-slate-800 pb-6 mb-6">
         <h1 class="text-3xl font-bold text-white mb-1">Xiaoman Zhang</h1>
-        <p class="text-lg font-semibold text-amber-400">Senior Product Owner & Technical Project Manager | Data, AI & Enterprise Platforms</p>
-        
+        <p class="text-lg font-semibold text-amber-400" data-role-title></p>
+
         <div class="mt-4 flex flex-wrap gap-y-2 gap-x-6 text-sm text-slate-300">
-          <span><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i><span id="ats-location">Berlin, Germany</span></span>
-          <a href="https://www.linkedin.com/in/xiaoman-zhang-912833162/" target="_blank" class="hover:text-amber-300 transition"><i class="fa-brands fa-linkedin text-amber-400 mr-2"></i><span id="ats-linkedin">LinkedIn Profile</span></a>
+          <span><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i><span id="ats-location">Berlin,
+              Deutschland</span></span>
+          <a href="https://www.linkedin.com/in/xiaoman-zhang-912833162/" target="_blank"
+            class="hover:text-amber-300 transition"><i class="fa-brands fa-linkedin text-amber-400 mr-2"></i><span
+              id="ats-linkedin">LinkedIn-Profil</span></a>
+          <span class="flex items-center gap-2">
+            <button id="ats-email-toggle" type="button" onclick="toggleEmailAddress()" aria-controls="ats-email-address"
+              aria-expanded="false" class="email-toggle hover:text-amber-300 transition cursor-pointer"><i
+                class="fa-solid fa-envelope text-amber-400 mr-2"></i><span id="ats-email-label">E-Mail</span></button>
+            <span id="ats-email-address" class="email-address hidden">xiaomanlovi@googlemail.com</span>
+          </span>
         </div>
       </header>
 
       <!-- PROFIL / SUMMARY -->
       <section class="mb-8">
         <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider border-b border-slate-800 pb-2 mb-3">
-          PROFIL & ZUSAMMENFASSUNG
+          PROFIL &amp; ZUSAMMENFASSUNG
         </h2>
         <p class="text-sm text-slate-300 leading-relaxed">
-        Senior Product Owner & Technical Project Manager mit über 6 Jahren Erfahrung in der Steuerung, Skalierung und Migration komplexer B2B-Plattformen in regulierten Märkten. Mit meinem Fundament in Wirtschaftsmathematik (B.Sc., TU Berlin) verbinde ich End-to-End-Projekt- und Produktsteuerung, Prozessoptimierung (BPMN) sowie daten- und KI-gestützte Automatisierung (SQL, Python, Copilot Studio). Ich agiere als analytische Schnittstelle zwischen Business, Engineering und Data/ML-Teams – erfahren in der Führung internationaler, multikultureller Teams und pragmatisch im Einsatz von AI-Prototyping für schnelle, messbare Outcomes.
+          Senior Product Owner &amp; Technical Project Manager mit über 6 Jahren Erfahrung in der Steuerung, Skalierung und Migration komplexer B2B-Plattformen in regulierten Märkten. Fundiert durch einen B.Sc. in Wirtschaftsmathematik (TU Berlin) verbinde ich Product Discovery, Prozessoptimierung (BPMN) sowie daten- und KI-gestützte Automatisierung (SQL, Python, Power Automate, Copilot Studio) mit pragmatischem AI-Prototyping. Als analytische Schnittstelle zwischen Business, Engineering sowie Low-Code-/Automatisierungsteams stehe ich für klares Stakeholder-Alignment und Servant Leadership – insbesondere bei der Stabilisierung internationaler Teams im Wandel.
+        </p>
       </section>
 
       <!-- BERUFSERFAHRUNG -->
@@ -433,46 +514,73 @@
         <article class="keyword-item">
           <div class="flex flex-col md:flex-row justify-between md:items-center mb-1">
             <h3 class="font-bold text-base text-white">Senior Scrum Product Owner – Business Management Platform</h3>
-            <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">09/2025 – 02/2026</span>
+            <span
+              class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">09/2025
+              – 02/2026</span>
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">Zertificon Solutions GmbH • Berlin, Deutschland</p>
           <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>End-to-End-Steuerung geschäftskritischer B2B-Tools; Konzeption und Auslieferung von Schnittstellen (REST-APIs) sowie Datenharmonisierung (SugarCRM) in Multi-Tenant-Umgebungen.</li>
-            <li>Reaktivierung blockierter Kernprozesse über 10+ Stakeholder-Workshops und Rapid Prototyping (Figma Make) zur schnellen Abstimmung und Validierung mit Anwendern.</li>
-            <li>Kritischen DARZ-Renewal-Prozess durch Klärung von Verantwortlichkeiten und E2E-Testprozesse innerhalb eines Monats erfolgreich ausgeliefert.</li>
-            <li>Telekom-API-Integration verantwortet, Domain-Validation-Prozesse mittels UX-Prototypen geschärft und interaktive Figma-Prototypen (Figma Make) erstellt.</li>
-            <li>Einsatz KI-gestützter Anforderungsanalyse und interaktiven Rapid Prototypings (Figma Make), um fachliche Unklarheiten vorab zu klären und Abstimmungs- sowie Entwicklungszyklen messbar zu verkürzen.</li>
+            <li>End-to-End-Steuerung geschäftskritischer B2B-Tools; Konzeption und Auslieferung von Schnittstellen
+              (REST-APIs) sowie Datenharmonisierung (SugarCRM) in Multi-Tenant-Umgebungen.</li>
+            <li>Reaktivierung blockierter Kernprozesse über 10+ Stakeholder-Workshops und Rapid Prototyping zur schnellen
+              Abstimmung und Validierung mit Anwendern.</li>
+            <li>Kritischen DARZ-Renewal-Prozess durch Klärung von Verantwortlichkeiten und E2E-Testprozesse innerhalb
+              eines Monats erfolgreich ausgeliefert.</li>
+            <li>Telekom-API-Integration verantwortet, Domain-Validation-Prozesse mittels UX-Prototypen geschärft und
+              interaktive Prototypen (Figma Make) erstellt.</li>
+            <li>Einsatz KI-gestützter Anforderungsanalyse und interaktiven Prototypings, um fachliche Unklarheiten vorab
+              zu klären und Abstimmungs- sowie Entwicklungszyklen messbar zu verkürzen.</li>
           </ul>
         </article>
 
         <!-- Role 2 -->
         <article class="keyword-item">
           <div class="flex flex-col md:flex-row justify-between md:items-center mb-1">
-            <h3 class="font-bold text-base text-white">Scrum Product Owner – Enterprise Platforms & Automation</h3>
-            <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">11/2021 – 08/2025</span>
+            <h3 class="font-bold text-base text-white">Scrum Product Owner – Enterprise Platforms &amp; Automation</h3>
+            <span
+              class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">11/2021
+              – 08/2025</span>
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">BASF Services Europe GmbH • Berlin, Deutschland</p>
           <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>Nutzerzentrierte Anforderungsanalyse & Pain-Point-Erhebung: Identifikation und Priorisierung zentraler Anwender-Schmerzpunkte aus Fachbereichen; Überführung in strukturierte User Stories, messbare MVP-Kriterien und standardisierte Camunda-BPMN-Workflows.</li>
-            <li>Konsolidierung der Enterprise-Systemlandschaft von 80 auf 10+ Systeme inklusive Definition und Steuerung technischer Migrationskriterien vor Systemablösungen.</li>
-            <li>Datenbasierte Migrationsabsicherung: Eigenständige Analyse relationaler Altdaten via SQL (KI-unterstützt mit GitHub Copilot) zur frühzeitigen Aufdeckung von Dateninkonsistenzen und risikofreien Systemablösung.</li>
-            <li>Workflow-Automatisierung: Produktive Umsetzung einer automatisierten E-Mail-zu-Ticket-Pipeline mit Power Automate, wodurch manuelle Übertragungsfehler reduziert und Support-Prozesse beschleunigt wurden.</li>
-            <li>KI-Prototyping (PoC): Konzeption, Aufbau und interne Validierung eines Support-Chatbots mit Microsoft Copilot Studio im 1st-Level-Support zur Evaluation von Self-Service-Potenzialen.</li>
-            <li>Revisionssichere Dokumentation und agiles Backlog-Management in Jira, Confluence und AzureDevOps.</li>
-            <li>Agile Transformation & globale Zusammenarbeit: Mitbegleitung der Wiedereinführung des Scrum-Konzepts in einem internationalen Team (Ø 12 Personen, 10 Nationalitäten, u. a. mit Teammitgliedern in Kuala Lumpur) sowie kontinuierliches Alignment mit globalen Stakeholdern (u. a. in Kuala Lumpur und Montevideo).</li>
+            <li>Nutzerzentrierte Anforderungsanalyse &amp; Pain-Point-Erhebung: Identifikation und Priorisierung zentraler
+              Anwender-Schmerzpunkte aus Fachbereichen; Überführung in strukturierte User Stories, messbare
+              MVP-Kriterien und standardisierte Camunda-BPMN-Workflows.</li>
+            <li>Konsolidierung der Enterprise-Systemlandschaft von 80 auf 10+ Systeme inklusive Definition und Steuerung
+              technischer Migrationskriterien vor Systemablösungen.</li>
+            <li>Datenbasierte Migrationsabsicherung: Eigenständige Analyse relationaler Altdaten via SQL (KI-unterstützt
+              mit GitHub Copilot) zur frühzeitigen Aufdeckung von Dateninkonsistenzen und risikofreien Systemablösung.</li>
+            <li>Workflow-Automatisierung: Produktive Umsetzung einer automatisierten E-Mail-zu-Ticket-Pipeline mit Power
+              Automate, wodurch manuelle Übertragungsfehler reduziert und Support-Prozesse beschleunigt wurden.</li>
+            <li>KI-Prototyping (PoC): Konzeption, Aufbau und interne Validierung eines Support-Chatbots mit Microsoft
+              Copilot Studio im 1st-Level-Support zur Evaluation von Self-Service-Potenzialen.</li>
+            <li>Revisionssichere Dokumentation und agiles Backlog-Management in Jira, Confluence und Azure DevOps
+              inklusive Begleitung der Tool-Migration von Jira zu Azure DevOps und Team-Enablement.</li>
+            <li>Agile Transformation &amp; globale Zusammenarbeit: Mitbegleitung der Wiedereinführung des Scrum-Konzepts in
+              einem internationalen Team (Ø 12 Personen, 10 Nationalitäten, u. a. mit Teammitgliedern in Kuala Lumpur)
+              sowie kontinuierliches Alignment mit globalen Stakeholdern (u. a. in Kuala Lumpur und Montevideo).</li>
+            <li>Interims-Teamführung &amp; Recruiting (2023): Übernahme der unmittelbaren fachlichen Führung (Servant
+              Leadership) während einer fast einjährigen Vakanz des Functional Managers nach Reorganisation und
+              Teamabgängen (5 Kolleg:innen); erfolgreiche Stabilisierung des Teams, Abschluss des Migrationsprojekts
+              sowie aktive Mitwirkung im Recruiting neuer Teammitglieder.</li>
+          </ul>
         </article>
 
         <!-- Role 3 -->
         <article class="keyword-item">
           <div class="flex flex-col md:flex-row justify-between md:items-center mb-1">
             <h3 class="font-bold text-base text-white">Product Manager Data Science</h3>
-            <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">02/2021 – 07/2021</span>
+            <span
+              class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">02/2021
+              – 07/2021</span>
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">.companion Strategieberatung GmbH • Berlin, Deutschland</p>
           <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>Business ↔ Data Science: Fachanforderungen in Datenmodelle & Features übersetzt (Scope & Machbarkeit).</li>
+            <li>Business ↔ Data Science: Fachanforderungen in Datenmodelle &amp; Features übersetzt (Scope &amp; Machbarkeit).</li>
             <li>Validierung: Stakeholder-Pain-Points analysiert und Analyse-Features via Timeboxing validiert.</li>
-            <li>Scrum-Einführung & Agile Setup: Einführung von Scrum im Data-Science-Team inklusive Konfiguration von Jira & Confluence sowie Aufbau und Moderation aller Scrum-Events zur Etablierung transparenter Arbeitsprozesse.</li>
+            <li>Scrum-Einführung &amp; Agile Setup: Einführung von Scrum im Data-Science-Team inklusive Konfiguration von
+              Jira &amp; Confluence sowie Aufbau und Moderation aller Scrum-Events zur Etablierung transparenter
+              Arbeitsprozesse.</li>
           </ul>
         </article>
 
@@ -480,11 +588,13 @@
         <article class="keyword-item">
           <div class="flex flex-col md:flex-row justify-between md:items-center mb-1">
             <h3 class="font-bold text-base text-white">Scrum Product Owner (Plattform)</h3>
-            <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">09/2019 – 12/2020</span>
+            <span
+              class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">09/2019
+              – 12/2020</span>
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">Dominion Inc. • Berlin, Deutschland</p>
           <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>Interne und externe Stakeholder-Kommunikation für Produktanforderungen.</li>
+            <li>Internes und externes Stakeholder-Alignment im Rahmen der Product Discovery zur Schärfung und Priorisierung von Produktanforderungen.</li>
             <li>Product Backlog Management und Sprint-Planung mit Atlassian Jira.</li>
           </ul>
         </article>
@@ -493,43 +603,54 @@
         <article class="keyword-item">
           <div class="flex flex-col md:flex-row justify-between md:items-center mb-1">
             <h3 class="font-bold text-base text-white">Data Manager</h3>
-            <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">06/2018 – 06/2019</span>
+            <span
+              class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">06/2018
+              – 06/2019</span>
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">Zeppelin Lab GmbH • Berlin, Deutschland</p>
           <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>Datenmanagement & Automatisierung von Datenbankprozessen mittels Python Skripten (ETL).</li>
-            <li>Datenanalyse und Qualitätskontrolle mit Metabase & Kanban.</li>
+            <li>Datenmanagement &amp; Automatisierung von Datenbankprozessen mittels Python Skripten (ETL).</li>
+            <li>Datenanalyse und Qualitätskontrolle mit Metabase &amp; Kanban.</li>
           </ul>
         </article>
       </section>
 
       <!-- SKILLS & ZERTIFIZIERUNGEN -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-        
+
         <!-- Skills -->
         <section>
           <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider border-b border-slate-800 pb-2 mb-3">
-            FÄHIGKEITEN & METHODEN
+            FÄHIGKEITEN &amp; METHODEN
           </h2>
           <div class="space-y-2 text-sm text-slate-300">
-            <div><strong class="text-white">Product & Discovery:</strong> Product Discovery, Anforderungsmanagement, User Story Mapping, MVP-Scoping, Roadmap-Priorisierung, Enterprise-Workflows, Stakeholder Alignment</div>
-            <div><strong class="text-white">Daten & Analytics:</strong> Wirtschaftsmathematik (Statistik & Modellierung), SQL (Datenvalidierung & Reporting), Python (ETL-Skripte), Metabase, relationale Datenstrukturen, Single Source of Truth</div>
-            <div><strong class="text-white">Plattform & Schnittstellen:</strong> BPMN (Camunda), API-Integrationen (REST), Multi-Tenant-Systeme, Datenmigrationen, Systemkonsolidierung</div>
-            <div><strong class="text-white">KI & Automatisierung:</strong> Power Automate, Copilot Studio, GitHub Copilot, Prompt Engineering, AI-Assisted Prototyping (Vibe Coding, Figma Make)</div>
-            <div><strong class="text-white">Tools & Delivery:</strong> Jira, Confluence, Azure DevOps, Figma, Metabase</div>
-          </section>
+            <div><strong class="text-white">Product, Agile &amp; Delivery:</strong> Scrum, Kanban, Agiles Projektmanagement,
+              Servant Leadership, Product Discovery, Anforderungsmanagement, User Story Mapping, MVP-Scoping,
+              Roadmap-Priorisierung, Enterprise-Workflows, Stakeholder Alignment</div>
+            <div><strong class="text-white">Daten &amp; Analytics:</strong> Wirtschaftsmathematik (Statistik &amp;
+              Modellierung), SQL (Datenvalidierung &amp; Reporting), Python (ETL-Skripte), Metabase, Datenqualität,
+              relationale Datenstrukturen, Single Source of Truth</div>
+            <div><strong class="text-white">Plattform &amp; Schnittstellen:</strong> BPMN (Camunda), Workflow-Orchestrierung,
+              API-Integrationen (REST), Multi-Tenant-Systeme, Datenmigrationen, Systemkonsolidierung</div>
+            <div><strong class="text-white">KI &amp; Automatisierung:</strong> Low-Code / No-Code, Power Automate, Copilot
+              Studio, GitHub Copilot, Prompt Engineering, AI-Assisted Prototyping (Vibe Coding, Figma Make)</div>
+            <div><strong class="text-white">Tools &amp; Delivery:</strong> Jira, Confluence, Azure DevOps, Figma, Metabase
+            </div>
+          </div>
+        </section>
 
         <!-- Certifications & Education -->
         <section>
           <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider border-b border-slate-800 pb-2 mb-3">
-            AUSBILDUNG & ZERTIFIZIERUNGEN
+            AUSBILDUNG &amp; ZERTIFIZIERUNGEN
           </h2>
           <ul class="text-sm text-slate-300 space-y-2">
             <li>
               <strong class="text-white">Professional Scrum Master II (PSM II)</strong>
             </li>
             <li>
-              <strong class="text-white">PSM & PSPO Advanced Training (2026):</strong> KnOot Academy (BANI, Zombie Scrum Survival, Agile Maturity Level, Scaled Agile, Customer Journey, Konfliktmanagement)
+              <strong class="text-white">PSM &amp; PSPO Advanced Training (2026):</strong> KnOot Academy (BANI, Zombie Scrum
+              Survival, Agile Maturity Level, Scaled Agile, Customer Journey, Konfliktmanagement)
             </li>
             <li>
               <strong class="text-white">B.Sc. Wirtschaftsmathematik (2016):</strong> Technische Universität Berlin
@@ -559,18 +680,18 @@
     const translations = {
       de: {
         ui: {
-          role: 'Data- & AI-driven Senior Product Owner',
           cardMode: '<i class="fa-solid fa-id-card mr-1.5"></i> Pokémon Card',
           atsMode: '<i class="fa-solid fa-file-lines mr-1.5"></i> ATS',
           print: '<i class="fa-solid fa-print"></i> PDF / Drucken',
           copy: '<i class="fa-solid fa-copy"></i> Text kopieren',
           search: 'Skill oder Tool suchen (z.B. Camunda, Jira, Python)...',
           stats: 'Quick Stats:',
-          experienceStat: '6+ Jahre PO-Erfahrung',
+          experienceStat: '6+ Jahre PO & PM XP',
           systemsStat: '80 ➔ 10+ Systemreduzierung',
           certificationStat: 'PSM II zertifiziert',
           location: 'Berlin, Deutschland',
           linkedin: 'LinkedIn-Profil',
+          email: 'E-Mail',
           profile: 'TRAINER PROFIL:',
           mainMoves: '⚔️ HAUPTATTACKEN & ERFAHRUNG',
           inventory: '🎒 INVENTAR & SKILL-WERTE',
@@ -586,18 +707,18 @@
       },
       en: {
         ui: {
-          role: 'Data- & AI-driven Senior Product Owner',
           cardMode: '<i class="fa-solid fa-id-card mr-1.5"></i> Pokémon Card',
           atsMode: '<i class="fa-solid fa-file-lines mr-1.5"></i> ATS',
           print: '<i class="fa-solid fa-print"></i> Print / PDF',
           copy: '<i class="fa-solid fa-copy"></i> Copy text',
           search: 'Search skill or tool (e.g. Camunda, Jira, Python)...',
           stats: 'Quick stats:',
-          experienceStat: '6+ years PO experience',
+          experienceStat: '6+ years PO & PM experience',
           systemsStat: '80 ➔ 10+ systems consolidated',
           certificationStat: 'PSM II certified',
           location: 'Berlin, Germany',
           linkedin: 'LinkedIn Profile',
+          email: 'Email',
           profile: 'TRAINER PROFILE:',
           mainMoves: '⚔️ MAIN MOVES & EXPERIENCE',
           inventory: '🎒 INVENTORY & SKILL STATS',
@@ -614,61 +735,180 @@
     };
 
     const englishContent = {
-      profile: 'Data- and AI-driven Senior Product Owner with over 6 years of experience building, scaling, and migrating complex B2B platforms in regulated markets. I combine user-centric product discovery, process optimization (BPMN), and data-informed roadmap decisions to translate customer needs into scalable platform architectures that drive high user retention. Grounded in a B.Sc. in Business Mathematics (TU Berlin), I serve as an analytical bridge between engineering, data, and machine learning teams for API integrations and data models, pragmatically leveraging AI-assisted development for rapid prototyping and fast product cycles.',
-      summary: 'Data- and AI-driven Senior Product Owner with over 6 years of experience building, scaling, and migrating complex B2B platforms in regulated markets. I combine user-centric product discovery, process optimization (BPMN), and data-informed roadmap decisions to translate customer needs into scalable platform architectures that drive high user retention. Grounded in a B.Sc. in Business Mathematics (TU Berlin), I serve as an analytical bridge between engineering, data, and machine learning teams for API integrations and data models, pragmatically leveraging AI-assisted development for rapid prototyping and fast product cycles.',
+      profile: 'Senior Product Owner & Technical Project Manager (6+ years XP) for complex B2B platforms and migrations. Combines E2E delivery, BPMN, and data, low-code & AI automation (SQL, Python, Power Automate, Copilot Studio) – bridging Business, Dev & Low-Code teams with Servant Leadership for international teams in change.',
+      summary: 'Senior Product Owner & Technical Project Manager with over 6 years of experience leading, scaling, and migrating complex B2B platforms in regulated markets. Building on a B.Sc. in Business Mathematics (TU Berlin), I combine product discovery, process optimization (BPMN), and data- and AI-driven automation (SQL, Python, Power Automate, Copilot Studio) with pragmatic AI prototyping. Acting as an analytical bridge between Business, Engineering, and Low-Code/Automation teams, I stand for clear stakeholder alignment and Servant Leadership – especially when stabilizing international teams through change.',
       roles: [
-        ['Senior Scrum Product Owner - Business Management Platform', 'Zertificon Solutions GmbH • Berlin, Germany', ['Owned central certificate tools end to end, structuring and prioritizing requirements and delivering stable issuance, renewal, and revocation processes.', 'Reactivated a blocked multi-tenant project, gathering requirements in more than 10 stakeholder workshops and delivering a solution including SugarCRM data harmonization.', 'Delivered a critical DARZ renewal process within one month by clarifying responsibilities and establishing end-to-end testing.', 'Owned the Telekom API integration, clarified domain validation processes through UX prototypes, and created interactive Figma Make prototypes.', 'Wrote precise user stories and acceptance criteria; used AI-supported techniques to define requirements and shorten development cycles.', 'Enabled the team through workshops on improved Scrum/Jira processes and structured Confluence documentation.']],
-        ['Professional Scrum Product Owner', 'BASF Services Europe GmbH • Berlin, Germany', ['Systematically gathered, analyzed, and prioritized business requirements and aligned stakeholders on clear MVP criteria.', 'Reduced the application landscape from 80 to 10+ systems through structured requirements analysis and removal of redundant solutions.', 'Modeled and optimized business processes with BPMN (Camunda) to standardize workflows and reduce risk.', 'Developed chatbots with Copilot Studio to automate recurring support processes.', 'Maintained audit-ready documentation of requirements, process models, and artifacts in SharePoint, Jira, and Confluence.', 'Wrote user stories with precise acceptance criteria and facilitated regular grooming and refinement sessions.']],
-        ['Product Manager Data Science', '.companion Strategieberatung GmbH • Berlin, Germany', ['Successfully introduced and configured Jira and Confluence for the team.', 'Prepared and facilitated all Scrum events: daily, sprint planning, grooming, retrospective, and review.', 'Analyzed stakeholder pain points and validated them using a time-box model.']],
-        ['Scrum Product Owner (Platform)', 'Dominion Inc. • Berlin, Germany', ['Managed internal and external stakeholder communication for product requirements.', 'Managed the product backlog and sprint planning with Atlassian Jira.']],
-        ['Data Manager', 'Zeppelin Lab GmbH • Berlin, Germany', ['Managed data and automated database processes with Python ETL scripts.', 'Performed data analysis and quality control with Metabase and Kanban.']]
+        [
+          'Senior Scrum Product Owner – Business Management Platform',
+          'Zertificon Solutions GmbH • Berlin, Germany',
+          [
+            'Led end-to-end delivery of business-critical B2B tools, including the design and delivery of REST APIs and data harmonization (SugarCRM) in multi-tenant environments.',
+            'Reactivated blocked core processes through 10+ stakeholder workshops and rapid prototyping, enabling fast alignment and validation with users.',
+            'Delivered a critical DARZ renewal process within one month by clarifying responsibilities and establishing end-to-end testing.',
+            'Led the Telekom API integration, refined domain validation processes through UX prototypes, and built interactive prototypes (Figma Make).',
+            'Used AI-assisted requirements analysis and interactive prototyping to resolve ambiguities early and measurably shorten alignment and development cycles.'
+          ]
+        ],
+        [
+          'Scrum Product Owner – Enterprise Platforms & Automation',
+          'BASF Services Europe GmbH • Berlin, Germany',
+          [
+            'Identified and prioritized key user pain points across business units, translating them into structured user stories, measurable MVP criteria, and standardized Camunda BPMN workflows.',
+            'Consolidated the enterprise system landscape from 80 to 10+ systems, including defining and managing technical migration criteria ahead of system retirements.',
+            'Independently analyzed legacy relational data via SQL (AI-assisted with GitHub Copilot) to uncover data inconsistencies early and support low-risk system replacements.',
+            'Implemented a production email-to-ticket automation pipeline with Power Automate, reducing manual transfer errors and accelerating support workflows.',
+            'Designed, built, and internally validated a first-level support chatbot Proof of Concept (PoC) with Microsoft Copilot Studio to evaluate self-service potential.',
+            'Maintained audit-ready documentation and agile backlog management across Jira, Confluence, and Azure DevOps, including supporting the tool migration from Jira to Azure DevOps and team enablement.',
+            'Supported the reintroduction of Scrum in an international team (~12 people, 10 nationalities, incl. team members in Kuala Lumpur) and maintained ongoing alignment with global stakeholders (incl. Kuala Lumpur and Montevideo).',
+            'Interim Team Leadership & Recruiting (2023): Assumed direct functional leadership (Servant Leadership) during a nearly one-year functional manager vacancy following a reorg and 5 team departures; stabilized the team, delivered the migration project, and actively supported hiring new team members.'
+          ]
+        ],
+        [
+          'Product Manager Data Science',
+          '.companion Strategieberatung GmbH • Berlin, Germany',
+          [
+            'Translated business requirements into data models and features, clarifying scope and feasibility with the Data Science team.',
+            'Analyzed stakeholder pain points and validated analytical features through timeboxing.',
+            'Introduced Scrum in the Data Science team, configured Jira and Confluence, and established transparent ways of working by building and facilitating all Scrum events.'
+          ]
+        ],
+        [
+          'Scrum Product Owner (Platform)',
+          'Dominion Inc. • Berlin, Germany',
+          [
+            'Drove internal and external stakeholder alignment during product discovery to clarify and prioritize product requirements.',
+            'Managed the product backlog and sprint planning with Atlassian Jira.'
+          ]
+        ],
+        [
+          'Data Manager',
+          'Zeppelin Lab GmbH • Berlin, Germany',
+          [
+            'Managed data and automated database processes using Python ETL scripts.',
+            'Performed data analysis and quality control using Metabase and Kanban.'
+          ]
+        ]
       ],
-      skills: ['<strong class="text-white">Agile management:</strong> Scrum, Kanban, product backlog management, user stories, stakeholder management', '<strong class="text-white">Processes & tools:</strong> BPMN (Camunda), Jira, Confluence, Azure DevOps, Figma Make, Power BI, Power Automate, Miro, Metabase', '<strong class="text-white">AI & technology:</strong> Copilot Studio, vibe coding (prompt engineering, GitHub, VS Code), Python, SugarCRM', '<strong class="text-white">Frameworks:</strong> Scrum, Nexus, BANI, Cynefin, Kotter 8-step model, Liberating Structures'],
-      education: ['<strong class="text-white">Professional Scrum Master II (PSM II)</strong>', '<strong class="text-white">PSM & PSPO Advanced Training (2026):</strong> KnOot Academy (BANI, Zombie Scrum Survival, agile maturity, scaled agile, customer journey, conflict management)', '<strong class="text-white">B.Sc. Business Mathematics (2016):</strong> Technische Universität Berlin'],
-      languages: ['<strong class="text-white">German:</strong> Native', '<strong class="text-white">Chinese:</strong> Native', '<strong class="text-white">English:</strong> Professional working proficiency (C1)']
+      skills: [
+        '<strong class="text-white">Product, Agile &amp; Delivery:</strong> Scrum, Kanban, agile project management, servant leadership, product discovery, requirements management, user story mapping, MVP scoping, roadmap prioritization, enterprise workflows, stakeholder alignment',
+        '<strong class="text-white">Data &amp; Analytics:</strong> Business mathematics (statistics &amp; modeling), SQL (data validation &amp; reporting), Python (ETL scripts), Metabase, data quality, relational data structures, single source of truth',
+        '<strong class="text-white">Platforms &amp; Integrations:</strong> BPMN (Camunda), workflow orchestration, API integrations (REST), multi-tenant systems, data migrations, system consolidation',
+        '<strong class="text-white">AI &amp; Automation:</strong> Low-Code / No-Code, Power Automate, Copilot Studio, GitHub Copilot, prompt engineering, AI-assisted prototyping (vibe coding, Figma Make)',
+        '<strong class="text-white">Tools &amp; Delivery:</strong> Jira, Confluence, Azure DevOps, Figma, Metabase'
+      ],
+      education: [
+        '<strong class="text-white">Professional Scrum Master II (PSM II)</strong>',
+        '<strong class="text-white">PSM &amp; PSPO Advanced Training (2026):</strong> KnOot Academy (BANI, Zombie Scrum Survival, agile maturity, scaled agile, customer journey, conflict management)',
+        '<strong class="text-white">B.Sc. in Business Mathematics (2016):</strong> Technical University of Berlin'
+      ],
+      languages: [
+        '<strong class="text-white">German:</strong> Native',
+        '<strong class="text-white">Chinese:</strong> Native',
+        '<strong class="text-white">English:</strong> Professional working proficiency (C1)'
+      ]
     };
 
     const cardContent = {
       de: {
         stage: 'Entwicklungsstufe 2 • Senior-Evolution',
-        imageLabel: 'Product Owner',
         location: '📍 Standort: Berlin',
         education: '🎓 B.Sc. TU Berlin',
         abilities: [
-          ['Discovery & Pain-Point Alchemy', 'Verwandelt komplexe Nutzer- und Fachbereichsschmerzpunkte über gezielte Discovery-Workshops und Rapid Figma-Prototyping in validierte MVP-Architekturen mit messbarem Geschäftswert.'],
-          ['Data & AI Workflow Fusion', 'Verbindet quantitative Datenmodelle (Wirtschaftsmathematik, SQL mit Copilot, Metabase) und Vibe Coding zum Bau schneller Web-MVPs und fundierter datengetriebener Roadmap-Entscheidungen.']
+          ['Discovery & Pain-Point Alchemy', 'Verwandelt komplexe Nutzer- und Fachbereichsschmerzpunkte über gezielte Discovery-Workshops und Rapid Prototyping in validierte MVP-Architekturen mit messbarem Geschäftswert.'],
+          ['Data & AI Workflow Fusion', 'Verbindet quantitative Datenmodelle (Wirtschaftsmathematik, SQL mit Copilot, Metabase), Low-Code-Automatisierung (Power Automate, Copilot Studio) und AI-Assisted Prototyping (Vibe Coding) für schnelle Web-MVPs und datengetriebene Roadmap-Entscheidungen.']
         ],
         moves: [
-          ['Multi-Tenant & E2E-Zertifikatsfreischaltung', '<strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)', ['Reaktivierung blockierter Multi-Tenant-Projekte via 10+ Workshops & SugarCRM-Harmonisierung.', 'End-to-End-Ownership für Zertifikatstools; DARZ-Renewal-Prozess binnen 30 Tagen stabilisiert.', 'Konzeption der Telekom-API-Integration & Rapid UX-Prototyping mit Figma Make.']],
-          ['Systemkonsolidierung (80 ➔ 10+)', '<strong>BASF Services Europe GmbH</strong> (11/2021 – 08/2025)', ['Systemlandschaft von 80 auf 10+ Systeme konsolidiert; Anwender-Pain-Points in BPMN (Camunda) überführt.', 'Vorbereitung von Toolwechseln: Eigenständige relationale Datenanalyse & Reports via SQL (mit Copilot).', 'Konzeption intelligenter First-Level-Support-Chatbots mit Microsoft Copilot Studio.']],
-          ['Datenpipelines & agile Grundlagen', '<strong>Zeppelin Lab • Dominion • .companion</strong> (2018 – 2021)', ['Python-ETL-Pipelines & Metabase-Dashboards bei Zeppelin Lab aufgebaut.', 'Agiles Backlog-Management, User Stories & Jira-Workflows bei Dominion & .companion.', 'Schnittstellen-Alignment und agile Prozessetablierung von Grund auf.']]
+          [
+            'Multi-Tenant & E2E-Zertifikatsfreischaltung',
+            '<strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)',
+            [
+              'Reaktivierung blockierter Multi-Tenant-Projekte via 10+ Workshops & SugarCRM-Harmonisierung.',
+              'End-to-End-Steuerung geschäftskritischer Zertifikatstools; DARZ-Renewal-Prozess binnen 30 Tagen stabilisiert.',
+              'Konzeption der Telekom-API-Integration & Rapid UX-Prototyping mit Figma Make.'
+            ]
+          ],
+          [
+            'Systemkonsolidierung (80 ➔ 10+)',
+            '<strong>BASF Services Europe GmbH</strong> (11/2021 – 08/2025)',
+            [
+              'Systemlandschaft von 80 auf 10+ Systeme konsolidiert; Anwender-Pain-Points in BPMN (Camunda) überführt.',
+              'Vorbereitung von Toolwechseln: Eigenständige relationale Datenanalyse & Reports via SQL (mit Copilot).',
+              'Automatisierung & KI: Produktive E-Mail-zu-Ticket-Pipeline (Power Automate) umgesetzt & 1st-Level-Support-Chatbot (Copilot Studio, PoC) intern validiert.',
+              'Agile & Global: Scrum-Wiedereinführung im internationalen Team (10 Nationalitäten, inkl. Kuala Lumpur) sowie Stakeholder-Alignment (u. a. Kuala Lumpur & Montevideo).',
+              'Servant Leadership & Hiring: Team fast 1 Jahr ohne Functional Manager durch Reorg & 5 Abgänge stabilisiert, Migration abgeschlossen & Recruiting mitgestaltet.'
+            ]
+          ],
+          [
+            'Datenpipelines & agile Grundlagen',
+            '<strong>Zeppelin Lab • Dominion • .companion</strong> (2018 – 2021)',
+            [
+              'Data Pipelines (Zeppelin Lab): Python-ETL-Automatisierung und Metabase-Dashboards zur Datenqualitätskontrolle aufgebaut.',
+              'Product Discovery (Dominion): Internes & externes Stakeholder-Alignment sowie agiles Backlog-Management in Jira gesteuert.',
+              'Scrum-Einführung (.companion): Scrum, Jira & Confluence im Data-Science-Team etabliert; Business-Anforderungen in Daten-Features übersetzt.'
+            ]
+          ]
         ],
-        inventory: [['Agilität & Discovery:', 'Product Discovery, User Stories, MVP-Scoping, Roadmap-Priorisierung'], ['Daten & Analytics:', 'Wirtschaftsmathematik, SQL, Metabase, Python (ETL), Single Source of Truth'], ['Plattformen & Schnittstellen:', 'BPMN (Camunda), REST-API, Multi-Tenant, Systemkonsolidierung'], ['KI, Tools & Sprachen:', 'Power Automate, Copilot Studio, Vibe Coding, Figma, Jira | DE & CN (Muttersprache), EN (C1)']],
+        inventory: [
+          ['Product, Agile & Delivery:', 'Scrum, Kanban, Agiles PM, Product Discovery, Servant Leadership, MVP-Scoping'],
+          ['Daten & Analytics:', 'Wirtschaftsmathematik, SQL, Python (ETL), Metabase, Datenqualität, Single Source of Truth'],
+          ['Plattformen & Workflows:', 'BPMN (Camunda), Workflow-Orchestrierung, REST-API, Multi-Tenant, Systemkonsolidierung'],
+          ['KI, Low-Code & Sprachen:', 'Low-Code/No-Code, Power Automate, Copilot Studio, AI-Prototyping, Jira | DE & CN (Muttersprache), EN (C1)']
+        ],
         footer: ['Schwäche: ', 'Silo-Denken ×2', 'Resistenz: ', 'Scope Creep -30', 'Rückzugskosten: '],
         flavor: '"Ein extrem anpassungsfähiger Senior PO. Bekannt dafür, blockierte Projekte mit präziser Kommunikation und KI-Tools in Höchstgeschwindigkeit freizuschalten."'
       },
       en: {
         stage: 'Stage 2 • Senior Evolution',
-        imageLabel: 'Product Owner',
         location: '📍 Location: Berlin',
         education: '🎓 B.Sc. TU Berlin',
         abilities: [
-          ['Discovery & Pain-Point Alchemy', 'Transforms uncTransform complex user and stakeholder pain points into validated MVP architectures delivering measurable business value, using targeted discovery workshops and rapid Figma prototyping.'],
-          ['Data & AI Workflow Fusion', 'Combine quantitative data models (business mathematics, SQL with Copilot, Metabase) and vibe coding to rapidly build web MVPs and guide well-founded, data-driven roadmap decisions.']
+          ['Discovery & Pain-Point Alchemy', 'Transforms complex user and stakeholder pain points through targeted discovery workshops and rapid prototyping into validated MVP architectures with measurable business value.'],
+          ['Data & AI Workflow Fusion', 'Combines quantitative data models (business mathematics, SQL with Copilot, Metabase), low-code automation (Power Automate, Copilot Studio), and AI-assisted prototyping (vibe coding) to build fast web MVPs and drive data-informed roadmap decisions.']
         ],
         moves: [
-          ['Multi-Tenant & E2E Certificate Unblock', '<strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)', ['Reactivated blocked multi-tenant projects through 10+ workshops and SugarCRM harmonization.', 'Owned certificate tools end to end; stabilized the DARZ renewal process within 30 days.', 'Designed the Telekom API integration and rapid UX prototypes with Figma Make.']],
-          ['System Consolidation Blast (80 ➔ 10+)', '<strong>BASF Services Europe GmbH</strong> (11/2021 – 08/2025)', ['Consolidated the system landscape from 80 to 10+ systems and translated user pain points into BPMN (Camunda).', 'Prepared tool changes through relational data analysis and SQL reports supported by Copilot.', 'Designed intelligent first-level support chatbots with Microsoft Copilot Studio.']],
-          ['Data Pipelines & Agile Foundations', '<strong>Zeppelin Lab • Dominion • .companion</strong> (2018 – 2021)', ['Built Python ETL pipelines and Metabase dashboards at Zeppelin Lab.', 'Managed agile backlogs, user stories, and Jira workflows at Dominion and .companion.', 'Established stakeholder alignment and agile processes from the ground up.']]
+          [
+            'Multi-Tenant & E2E Certificate Unblock',
+            '<strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)',
+            [
+              'Reactivated blocked multi-tenant projects through 10+ workshops and SugarCRM harmonization.',
+              'Led end-to-end delivery of business-critical certificate tools; stabilized the DARZ renewal process within 30 days.',
+              'Designed the Telekom API integration and rapid UX prototypes with Figma Make.'
+            ]
+          ],
+          [
+            'System Consolidation (80 ➔ 10+)',
+            '<strong>BASF Services Europe GmbH</strong> (11/2021 – 08/2025)',
+            [
+              'Consolidated the system landscape from 80 to 10+ systems and translated user pain points into BPMN (Camunda).',
+              'Prepared tool migrations through independent relational data analysis and SQL reporting with Copilot.',
+              'Automation & AI: Built a production email-to-ticket pipeline (Power Automate) & internally validated a 1st-level support chatbot PoC (Copilot Studio).',
+              'Agile & Global: Supported Scrum’s reintroduction in an international team (10 nationalities, incl. Kuala Lumpur) and aligned global stakeholders (incl. Kuala Lumpur & Montevideo).',
+              'Servant Leadership & Hiring: Stabilized the team for nearly a year without a functional manager through a reorg & 5 departures, completed the migration & supported hiring.'
+            ]
+          ],
+          [
+            'Data Pipelines & Agile Foundations',
+            '<strong>Zeppelin Lab • Dominion • .companion</strong> (2018 – 2021)',
+            [
+              'Data Pipelines (Zeppelin Lab): Built Python ETL automations and Metabase dashboards for data quality control.',
+              'Product Discovery (Dominion): Led internal & external stakeholder alignment and agile backlog management in Jira.',
+              'Scrum Rollout (.companion): Introduced Scrum, Jira & Confluence in the Data Science team; translated business needs into data features.'
+            ]
+          ]
         ],
-        inventory: [['Agile & Discovery:', 'Product discovery, user stories, MVP scoping, roadmap prioritization'], ['Data & Analytics:', 'Business mathematics, SQL, Metabase, Python (ETL), single source of truth'], ['Platforms & Integrations:', 'BPMN (Camunda), REST API, multi-tenant systems, system consolidation'], ['AI, Tools & Languages:', 'Copilot Studio, vibe coding, Figma, Jira | German & Chinese (native), English (C1)']],
+        inventory: [
+          ['Product, Agile & Delivery:', 'Scrum, Kanban, Agile PM, product discovery, servant leadership, MVP scoping'],
+          ['Data & Analytics:', 'Business mathematics, SQL, Python (ETL), Metabase, data quality, single source of truth'],
+          ['Platforms & Workflows:', 'BPMN (Camunda), workflow orchestration, REST API, multi-tenant systems, system consolidation'],
+          ['AI, Low-Code & Languages:', 'Low-Code/No-Code, Power Automate, Copilot Studio, AI prototyping, Jira | German & Chinese (native), English (C1)']
+        ],
         footer: ['Weakness: ', 'Silo thinking ×2', 'Resistance: ', 'Scope creep -30', 'Retreat cost: '],
         flavor: '"An exceptionally adaptable Senior Product Owner, known for unlocking blocked projects through precise communication and AI tools at high speed."'
       }
     };
 
     const germanContent = {
-      profile: document.getElementById('trainer-profile-text').textContent,
+      profile: document.getElementById('trainer-profile-text').textContent.trim(),
       summary: document.querySelector('#ats-view section p').textContent.trim(),
       roles: Array.from(document.querySelectorAll('#ats-view article')).map((article) => ({
         title: article.querySelector('h3').textContent,
@@ -680,6 +920,17 @@
       languages: Array.from(document.querySelectorAll('#ats-view > section:last-child span'), (item) => item.innerHTML)
     };
 
+    // Safely rebuilds a <ul> list from an array of strings to avoid index mismatches
+    function renderBulletList(ulElement, bullets) {
+      if (!ulElement || !Array.isArray(bullets)) return;
+      ulElement.innerHTML = '';
+      bullets.forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        ulElement.appendChild(li);
+      });
+    }
+
     function setLanguage(language) {
       const content = translations[language];
       const isEnglish = language === 'en';
@@ -689,11 +940,10 @@
       document.getElementById('btn-en').className = isEnglish ? 'px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-black cursor-pointer' : 'px-2.5 py-1 rounded text-xs font-bold text-slate-300 hover:text-white cursor-pointer';
       document.getElementById('btn-de').setAttribute('aria-pressed', String(!isEnglish));
       document.getElementById('btn-en').setAttribute('aria-pressed', String(isEnglish));
-      document.querySelector('header p').textContent = content.ui.role + ' • Level 6+ XP';
       document.getElementById('btn-card-mode').innerHTML = content.ui.cardMode;
       document.getElementById('btn-ats-mode').innerHTML = content.ui.atsMode;
       document.querySelector('button[onclick="printCV()"]').innerHTML = content.ui.print;
-      document.querySelector('button[onclick="copyATSText()"]').innerHTML = content.ui.copy;
+      document.querySelector('button[onclick="copyATSText(this)"]').innerHTML = content.ui.copy;
       document.getElementById('skill-search').placeholder = content.ui.search;
       document.getElementById('quick-stats-label').textContent = content.ui.stats;
       document.getElementById('quick-stat-experience').textContent = content.ui.experienceStat;
@@ -701,6 +951,7 @@
       document.getElementById('quick-stat-certification').textContent = content.ui.certificationStat;
       document.getElementById('ats-location').textContent = content.ui.location;
       document.getElementById('ats-linkedin').textContent = content.ui.linkedin;
+      document.getElementById('ats-email-label').textContent = content.ui.email;
       document.querySelector('.pokemon-card .text-amber-900.block').innerHTML = '<i class="fa-solid fa-compass mr-1"></i> ' + content.ui.profile;
       document.querySelector('.pokemon-card h3.border-b-2').textContent = content.ui.mainMoves;
       document.querySelector('.pokemon-card h4.flex.items-center').textContent = content.ui.inventory;
@@ -710,18 +961,17 @@
       document.getElementById('card-stage').textContent = selectedCardContent.stage;
       document.getElementById('card-location').textContent = selectedCardContent.location;
       document.getElementById('card-education').textContent = selectedCardContent.education;
-      document.getElementById('card-image-label').textContent = selectedCardContent.imageLabel;
       document.querySelectorAll('.card-ability-title').forEach((element, index) => { element.textContent = selectedCardContent.abilities[index][0]; });
       document.querySelectorAll('.card-ability-text').forEach((element, index) => { element.textContent = selectedCardContent.abilities[index][1]; });
       document.querySelectorAll('.card-move').forEach((move, index) => {
         const moveContent = selectedCardContent.moves[index];
         move.querySelector('h4').textContent = moveContent[0];
         move.querySelector('p').innerHTML = moveContent[1];
-        move.querySelectorAll('li').forEach((item, bulletIndex) => { item.textContent = moveContent[2][bulletIndex]; });
+        renderBulletList(move.querySelector('ul'), moveContent[2]);
       });
       document.querySelectorAll('.card-inventory').forEach((item, index) => {
         item.querySelector('strong').textContent = selectedCardContent.inventory[index][0];
-        item.childNodes[item.childNodes.length - 1].textContent = selectedCardContent.inventory[index][1];
+        item.childNodes[item.childNodes.length - 1].textContent = ' ' + selectedCardContent.inventory[index][1];
       });
       document.getElementById('card-weakness-label').textContent = selectedCardContent.footer[0];
       document.getElementById('card-weakness').textContent = selectedCardContent.footer[1];
@@ -739,7 +989,7 @@
           const role = englishContent.roles[index];
           article.querySelector('h3').textContent = role[0];
           article.querySelector('p').textContent = role[1];
-          article.querySelectorAll('li').forEach((item, bulletIndex) => { item.textContent = role[2][bulletIndex]; });
+          renderBulletList(article.querySelector('ul'), role[2]);
         });
         document.querySelectorAll('#ats-view .grid > section:first-child > div > div').forEach((item, index) => { item.innerHTML = englishContent.skills[index]; });
         document.querySelectorAll('#ats-view .grid > section:last-child li').forEach((item, index) => { item.innerHTML = englishContent.education[index]; });
@@ -751,19 +1001,40 @@
           const role = germanContent.roles[index];
           article.querySelector('h3').textContent = role.title;
           article.querySelector('p').textContent = role.company;
-          article.querySelectorAll('li').forEach((item, bulletIndex) => { item.textContent = role.bullets[bulletIndex]; });
+          renderBulletList(article.querySelector('ul'), role.bullets);
         });
         document.querySelectorAll('#ats-view .grid > section:first-child > div > div').forEach((item, index) => { item.innerHTML = germanContent.skills[index]; });
         document.querySelectorAll('#ats-view .grid > section:last-child li').forEach((item, index) => { item.innerHTML = germanContent.education[index]; });
         document.querySelectorAll('#ats-view > section:last-child span').forEach((item, index) => { item.innerHTML = germanContent.languages[index]; });
       }
-      localStorage.setItem('resume-language', language);
+      try {
+        localStorage.setItem('resume-language', language);
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
     }
 
-    const savedLanguage = localStorage.getItem('resume-language');
-    setLanguage(savedLanguage === 'en' ? 'en' : 'de');
+    const roleTitle = document.getElementById('role-title').textContent.trim();
+    document.querySelectorAll('[data-role-title]').forEach((element) => {
+      element.textContent = roleTitle;
+    });
+
+    let savedLanguage = 'de';
+    try {
+      savedLanguage = localStorage.getItem('resume-language') === 'en' ? 'en' : 'de';
+    } catch (e) {
+      savedLanguage = 'de';
+    }
+    setLanguage(savedLanguage);
 
     // Mode Switching
+    function toggleEmailAddress() {
+      const emailAddress = document.getElementById('ats-email-address');
+      const isExpanded = document.getElementById('ats-email-toggle').getAttribute('aria-expanded') === 'true';
+      emailAddress.classList.toggle('hidden', isExpanded);
+      document.getElementById('ats-email-toggle').setAttribute('aria-expanded', String(!isExpanded));
+    }
+
     function switchMode(mode) {
       const cardView = document.getElementById('card-view');
       const atsView = document.getElementById('ats-view');
@@ -790,12 +1061,15 @@
 
       // 2. Versuch, eine druckfertige Ansicht in einem neuen Fenster/Tab zu öffnen (umgeht Iframe-Sandbox-Sperren)
       try {
-        const atsContent = document.getElementById('ats-view').innerHTML;
+        const atsView = document.getElementById('ats-view').cloneNode(true);
+        atsView.querySelector('#ats-email-address').classList.remove('hidden');
+        atsView.querySelector('#ats-email-toggle').remove();
+        const atsContent = atsView.innerHTML;
         const printWin = window.open('', '_blank');
         if (printWin) {
           printWin.document.write(`
             <!DOCTYPE html>
-            <html lang="de">
+            <html lang="${document.documentElement.lang || 'de'}">
             <head>
               <meta charset="UTF-8">
               <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -811,6 +1085,9 @@
                   @page { margin: 10mm; size: A4 portrait; }
                   body { background-color: #0f172a !important; color: #f8fafc !important; }
                   .no-print { display: none !important; }
+                  .email-toggle { display: none !important; }
+                  .email-address,
+                  .email-address.hidden { display: inline !important; visibility: visible !important; height: auto !important; }
                 }
               </style>
             </head>
@@ -875,7 +1152,7 @@
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        
+
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
 
@@ -911,23 +1188,43 @@
       });
     }
 
-    // Copy ATS Plain Text
-    function copyATSText() {
+    // Copy ATS Plain Text with Clipboard API & execCommand fallback
+    function copyATSText(btn) {
       const atsText = document.getElementById('ats-view').innerText;
-      const textarea = document.createElement('textarea');
-      textarea.value = atsText;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
 
-      const btn = event.currentTarget;
-      const originalHTML = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-check text-green-400"></i> Kopiert!';
-      setTimeout(() => {
-        btn.innerHTML = originalHTML;
-      }, 2000);
+      const onSuccess = () => {
+        if (!btn) return;
+        const originalHTML = btn.innerHTML;
+        const isEnglish = document.documentElement.lang === 'en';
+        btn.innerHTML = `<i class="fa-solid fa-check text-green-400"></i> ${isEnglish ? 'Copied!' : 'Kopiert!'}`;
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+        }, 2000);
+      };
+
+      const fallbackCopy = () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = atsText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          onSuccess();
+        } catch (err) {
+          console.error('Copy failed:', err);
+        }
+        document.body.removeChild(textarea);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(atsText).then(onSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     }
   </script>
 </body>
+
 </html>
