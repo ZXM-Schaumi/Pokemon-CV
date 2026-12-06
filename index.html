@@ -58,7 +58,6 @@
         print-color-adjust: exact !important;
       }
 
-      /* Gesamten Body im Druck auf ATS-Dunkelblau setzen */
       html,
       body {
         background-color: #0f172a !important;
@@ -69,7 +68,6 @@
         min-height: 100% !important;
       }
 
-      /* Alle UI-Elemente, Header, Suchleiste und die Pokémon-Karte strikt ausblenden */
       header,
       .no-print,
       .pokemon-card-wrapper,
@@ -101,14 +99,12 @@
         height: auto !important;
       }
 
-      /* Main-Container für den Druck zurücksetzen */
       main {
         max-width: 100% !important;
         padding: 0 !important;
         margin: 0 !important;
       }
 
-      /* Maximale Spezifität: Überschreibt Tailwinds '.hidden' garantiert */
       body div#ats-view,
       body div#ats-view.hidden {
         display: block !important;
@@ -124,7 +120,6 @@
         position: static !important;
       }
 
-      /* Exakte Farbführung für Texte & Überschriften */
       #ats-view h1,
       #ats-view .text-white {
         color: #ffffff !important;
@@ -152,7 +147,6 @@
         border-color: rgba(245, 158, 11, 0.4) !important;
       }
 
-      /* Saubere Seitenumbrüche: Hält Berufserfahrungs-Blöcke zusammen */
       article.keyword-item {
         page-break-inside: avoid !important;
         break-inside: avoid !important;
@@ -227,7 +221,7 @@
       <div class="relative w-full md:w-96">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-sm"></i>
         <input type="text" id="skill-search" onkeyup="filterKeywords()"
-          placeholder="Skill oder Tool suchen (z.B. Camunda, Jira, Python)..."
+          placeholder="Skill oder Tool suchen (z.B. Camunda, OutSystems, Python)..."
           class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500 transition">
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -250,11 +244,9 @@
     <div id="card-view" class="pokemon-card-wrapper transition-all duration-300">
       <div class="card-container flex justify-center items-center py-4">
 
-        <!-- THE CARD CONTAINER -->
         <div id="tilted-card"
           class="pokemon-card relative w-full max-w-2xl rounded-3xl p-5 md:p-7 text-slate-900 overflow-hidden select-none">
 
-          <!-- Holographic Overlay -->
           <div id="holo" class="holo-overlay absolute inset-0 rounded-3xl"></div>
 
           <!-- CARD HEADER -->
@@ -311,33 +303,25 @@
 
           <!-- PASSIVE ABILITIES SECTION -->
           <div class="space-y-2 mb-4">
-            <!-- Ability 1 -->
             <div class="bg-amber-100/90 border-2 border-amber-400 rounded-xl p-2.5 shadow-sm">
               <div class="flex items-center gap-2 mb-1">
                 <span
                   class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">Fähigkeit</span>
-                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Discovery &amp; Pain-Point
-                  Alchemy</h3>
+                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Servant Leadership &amp; Delivery Unblock</h3>
               </div>
               <p class="text-xs text-slate-800 leading-relaxed">
-                <span class="card-ability-text">Verwandelt komplexe Nutzer- und Fachbereichsschmerzpunkte über gezielte
-                  Discovery-Workshops und Rapid Prototyping in validierte MVP-Architekturen mit messbarem
-                  Geschäftswert.</span>
+                <span class="card-ability-text">Stabilisiert internationale Teams im Wandel (1 Jahr Interims-Führung, Recruiting &amp; Mentoring), schirmt Dev-Teams vor Direkt-Eskalationen ab, löst Konflikte transparent und macht blockierte Projekte wieder lieferfähig.</span>
               </p>
             </div>
 
-            <!-- Ability 2 -->
             <div class="bg-amber-100/90 border-2 border-amber-400 rounded-xl p-2.5 shadow-sm">
               <div class="flex items-center gap-2 mb-1">
                 <span
                   class="bg-purple-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">Fähigkeit</span>
-                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Data &amp; AI Workflow Fusion
-                </h3>
+                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Low-Code, BPMN &amp; AI Prototyping</h3>
               </div>
               <p class="text-xs text-slate-800 leading-relaxed">
-                <span class="card-ability-text">Verbindet quantitative Datenmodelle (Wirtschaftsmathematik, SQL mit
-                  Copilot, Metabase), Low-Code-Automatisierung (Power Automate, Copilot Studio) und AI-Assisted
-                  Prototyping (Vibe Coding) für schnelle Web-MVPs und datengetriebene Roadmap-Entscheidungen.</span>
+                <span class="card-ability-text">Verbindet BPMN-Prozessdesign (Camunda), Enterprise-Low-Code (Power Automate, Intrexx/OutSystems) und datenschutzkonforme Schnittstellen (SAP PI/PO, REST) mit iterativem Figma-Make-Prototyping – inklusive direkt validierter Akzeptanzkriterien.</span>
               </p>
             </div>
           </div>
@@ -364,9 +348,9 @@
                 <strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)
               </p>
               <ul class="text-[11px] text-slate-800 space-y-0.5 list-disc list-inside">
-                <li>Reaktivierung blockierter Multi-Tenant-Projekte via 10+ Workshops &amp; SugarCRM-Harmonisierung.</li>
-                <li>End-to-End-Steuerung geschäftskritischer Zertifikatstools; DARZ-Renewal-Prozess binnen 30 Tagen stabilisiert.</li>
-                <li>Konzeption der Telekom-API-Integration &amp; Rapid UX-Prototyping mit Figma Make.</li>
+                <li>Multi-Tenant-Unblock via 10+ Workshops, SugarCRM-Harmonisierung &amp; DARZ-Renewal binnen 30 Tagen.</li>
+                <li>Telekom-API konzipiert; Figma-Make-Prototypen iteriert &amp; Prompts direkt als Akzeptanzkriterien validiert.</li>
+                <li>Team- &amp; Schnittstellenkonflikte transparent gelöst sowie Projekt-Retrospektiven zur Verbesserung initiiert.</li>
               </ul>
             </div>
 
@@ -385,11 +369,10 @@
                 <strong>BASF Services Europe GmbH</strong> (11/2021 – 08/2025)
               </p>
               <ul class="text-[11px] text-slate-800 space-y-0.5 list-disc list-inside">
-                <li>Systemlandschaft von 80 auf 10+ Systeme konsolidiert; Anwender-Pain-Points in BPMN (Camunda) überführt.</li>
-                <li>Vorbereitung von Toolwechseln: Eigenständige relationale Datenanalyse &amp; Reports via SQL (mit Copilot).</li>
-                <li>Automatisierung &amp; KI: Produktive E-Mail-zu-Ticket-Pipeline (Power Automate) umgesetzt &amp; 1st-Level-Support-Chatbot (Copilot Studio, PoC) intern validiert.</li>
-                <li>Agile &amp; Global: Scrum-Wiedereinführung im internationalen Team (10 Nationalitäten, inkl. Kuala Lumpur) sowie Stakeholder-Alignment (u. a. Kuala Lumpur &amp; Montevideo).</li>
-                <li>Servant Leadership &amp; Hiring: Team fast 1 Jahr ohne Functional Manager durch Reorg &amp; 5 Abgänge stabilisiert, Migration abgeschlossen &amp; Recruiting mitgestaltet.</li>
+                <li>Migration &amp; Tech: 80 auf 10+ Systeme konsolidiert (Intrexx/Camunda BPMN, SAP PI/PO für IFAS); punktuelle SQL-Analysen mit App-Ownern &amp; Hands-on-UI-Support in Intrexx.</li>
+                <li>OutSystems &amp; Handover (ab 04/2024): Training absolviert, zentrale Governance geklärt, Projekte mit Kuala Lumpur umgesetzt &amp; Know-how/Offboarding in Azure DevOps dokumentiert.</li>
+                <li>Automation &amp; KI: Produktive Power-Automate-Pipeline (E-Mail-zu-Ticket) &amp; Copilot-Studio-Chatbot (PoC) validiert.</li>
+                <li>Servant Leadership (06/2023–06/2024): 1 Jahr Interims-Führung (10 Nationen, Reorg &amp; 5 Abgänge), Dev-Team-Schutz, Retrospektiven, Recruiting &amp; Mentoring.</li>
               </ul>
             </div>
 
@@ -422,20 +405,20 @@
             </h4>
             <div class="grid grid-cols-2 gap-2 text-[11px]">
               <div class="card-inventory bg-white/80 p-2 rounded-lg border border-amber-300">
-                <strong class="text-amber-900 block">Product, Agile &amp; Delivery:</strong>
-                Scrum, Kanban, Agiles PM, Product Discovery, Servant Leadership, MVP-Scoping
+                <strong class="text-amber-900 block">Agilität &amp; Delivery:</strong>
+                Scrum, Kanban, Product Discovery, Servant Leadership, Mentoring, Retrospektiven
               </div>
               <div class="card-inventory bg-white/80 p-2 rounded-lg border border-amber-300">
                 <strong class="text-amber-900 block">Daten &amp; Analytics:</strong>
-                Wirtschaftsmathematik, SQL, Python (ETL), Metabase, Datenqualität, Single Source of Truth
+                Wirtschaftsmathematik, SQL, Python (ETL), Metabase, Power BI, Tableau, Datenqualität
               </div>
               <div class="card-inventory bg-white/80 p-2 rounded-lg border border-amber-300">
-                <strong class="text-amber-900 block">Plattformen &amp; Workflows:</strong>
-                BPMN (Camunda), Workflow-Orchestrierung, REST-API, Multi-Tenant, Systemkonsolidierung
+                <strong class="text-amber-900 block">Plattformen &amp; Schnittstellen:</strong>
+                BPMN (Camunda), SAP PI/PO, REST-API, Multi-Tenant, Systemkonsolidierung
               </div>
               <div class="card-inventory bg-white/80 p-2 rounded-lg border border-amber-300">
-                <strong class="text-amber-900 block">KI, Low-Code &amp; Sprachen:</strong>
-                Low-Code/No-Code, Power Automate, Copilot Studio, AI-Prototyping, Jira | DE &amp; CN (Muttersprache), EN (C1)
+                <strong class="text-amber-900 block">Low-Code, KI &amp; Sprachen:</strong>
+                Power Automate, Copilot Studio, OutSystems, Intrexx, Figma Make | DE &amp; CN (Muttersprache), EN (C1)
               </div>
             </div>
           </div>
@@ -461,8 +444,7 @@
 
           <!-- FLAVOR TEXT -->
           <p id="card-flavor" class="mt-2 text-[9px] text-amber-900/80 italic text-center">
-            "Ein extrem anpassungsfähiger Senior PO. Bekannt dafür, blockierte Projekte mit präziser Kommunikation und
-            KI-Tools in Höchstgeschwindigkeit freizuschalten."
+            "Analytische Brückenbauerin zwischen Business, Dev &amp; Low-Code – bekannt dafür, internationale Teams im Wandel zu stabilisieren und blockierte Enterprise-Projekte verlässlich ins Ziel zu bringen."
           </p>
 
         </div>
@@ -482,6 +464,8 @@
         <div class="mt-4 flex flex-wrap gap-y-2 gap-x-6 text-sm text-slate-300">
           <span><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i><span id="ats-location">Berlin,
               Deutschland</span></span>
+          <span><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i><span id="ats-availability">Ab sofort
+              verfügbar</span></span>
           <a href="https://www.linkedin.com/in/xiaoman-zhang-912833162/" target="_blank"
             class="hover:text-amber-300 transition"><i class="fa-brands fa-linkedin text-amber-400 mr-2"></i><span
               id="ats-linkedin">LinkedIn-Profil</span></a>
@@ -526,14 +510,18 @@
               Abstimmung und Validierung mit Anwendern.</li>
             <li>Kritischen DARZ-Renewal-Prozess durch Klärung von Verantwortlichkeiten und E2E-Testprozesse innerhalb
               eines Monats erfolgreich ausgeliefert.</li>
-            <li>Telekom-API-Integration verantwortet, Domain-Validation-Prozesse mittels UX-Prototypen geschärft und
-              interaktive Prototypen (Figma Make) erstellt.</li>
-            <li>Einsatz KI-gestützter Anforderungsanalyse und interaktiven Prototypings, um fachliche Unklarheiten vorab
-              zu klären und Abstimmungs- sowie Entwicklungszyklen messbar zu verkürzen.</li>
+            <li>Telekom-API-Integration verantwortet und Domain-Validation-Prozesse mittels UX-Prototypen geschärft.</li>
+            <li>KI-gestütztes Prototyping &amp; Akzeptanzkriterien: Erstellung und iterative Nachschärfung interaktiver
+              Prototypen in Figma Make im direkten Abgleich mit Stakeholdern; die zugrunde liegenden Prompts dienten
+              zugleich als präzise, direkt validierte Akzeptanzkriterien für die Entwicklung und verkürzten
+              Abstimmungszyklen messbar.</li>
+            <li>Konfliktlösung &amp; Continuous Improvement: Proaktive Klärung von Schnittstellen- und Teamkonflikten durch
+              offene Gespräche mit Management und Kolleg:innen sowie Etablierung transparenter Kommunikationswege;
+              gezielte Initiierung von Retrospektiven nach Projektabschlüssen zur nachhaltigen Prozessverbesserung.</li>
           </ul>
         </article>
 
-        <!-- Role 2 -->
+        <!-- Role 2 (7 gewichtete Bullets) -->
         <article class="keyword-item">
           <div class="flex flex-col md:flex-row justify-between md:items-center mb-1">
             <h3 class="font-bold text-base text-white">Scrum Product Owner – Enterprise Platforms &amp; Automation</h3>
@@ -543,26 +531,13 @@
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">BASF Services Europe GmbH • Berlin, Deutschland</p>
           <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>Nutzerzentrierte Anforderungsanalyse &amp; Pain-Point-Erhebung: Identifikation und Priorisierung zentraler
-              Anwender-Schmerzpunkte aus Fachbereichen; Überführung in strukturierte User Stories, messbare
-              MVP-Kriterien und standardisierte Camunda-BPMN-Workflows.</li>
-            <li>Konsolidierung der Enterprise-Systemlandschaft von 80 auf 10+ Systeme inklusive Definition und Steuerung
-              technischer Migrationskriterien vor Systemablösungen.</li>
-            <li>Datenbasierte Migrationsabsicherung: Eigenständige Analyse relationaler Altdaten via SQL (KI-unterstützt
-              mit GitHub Copilot) zur frühzeitigen Aufdeckung von Dateninkonsistenzen und risikofreien Systemablösung.</li>
-            <li>Workflow-Automatisierung: Produktive Umsetzung einer automatisierten E-Mail-zu-Ticket-Pipeline mit Power
-              Automate, wodurch manuelle Übertragungsfehler reduziert und Support-Prozesse beschleunigt wurden.</li>
-            <li>KI-Prototyping (PoC): Konzeption, Aufbau und interne Validierung eines Support-Chatbots mit Microsoft
-              Copilot Studio im 1st-Level-Support zur Evaluation von Self-Service-Potenzialen.</li>
-            <li>Revisionssichere Dokumentation und agiles Backlog-Management in Jira, Confluence und Azure DevOps
-              inklusive Begleitung der Tool-Migration von Jira zu Azure DevOps und Team-Enablement.</li>
-            <li>Agile Transformation &amp; globale Zusammenarbeit: Mitbegleitung der Wiedereinführung des Scrum-Konzepts in
-              einem internationalen Team (Ø 12 Personen, 10 Nationalitäten, u. a. mit Teammitgliedern in Kuala Lumpur)
-              sowie kontinuierliches Alignment mit globalen Stakeholdern (u. a. in Kuala Lumpur und Montevideo).</li>
-            <li>Interims-Teamführung &amp; Recruiting (2023): Übernahme der unmittelbaren fachlichen Führung (Servant
-              Leadership) während einer fast einjährigen Vakanz des Functional Managers nach Reorganisation und
-              Teamabgängen (5 Kolleg:innen); erfolgreiche Stabilisierung des Teams, Abschluss des Migrationsprojekts
-              sowie aktive Mitwirkung im Recruiting neuer Teammitglieder.</li>
+            <li>Systemkonsolidierung, BPMN &amp; Hands-on Delivery: Konsolidierung der Enterprise-Systemlandschaft von 80 auf 10+ Systeme (Intrexx &amp; OutSystems, Camunda BPMN) auf Basis nutzerzentrierter Pain-Point-Analysen, klarer User Stories und MVP-Kriterien; bei personellem Frontend-Engpass eigenständige Übernahme von UI-Anpassungen in Intrexx zur Sicherung des Migrationsablaufs.</li>
+            <li>Enterprise-Schnittstellen &amp; Datenabsicherung (SAP PI/PO &amp; SQL): Spezifikation datenschutzkonformer Schnittstellenerweiterungen für den IFAS-Datenbankaustausch über SAP PI/PO mit dem Data-Integration-Layer-Team (Pull-Prinzip) sowie punktuelle SQL-Altdatenanalysen (mit GitHub Copilot) gemeinsam mit den jeweiligen App-Verantwortlichen vor gezielten Systemablösungen.</li>
+            <li>OutSystems-Transition &amp; Wissensübergabe (ab 04/2024): Nach konzernweiter Kostenspar-Entscheidung OutSystems-PO-Training absolviert, Übergang vom teaminternen Intrexx-Betrieb auf das zentral verwaltete OutSystems-Ökosystem gesteuert (Berechtigungen/Governance), zentrale Projekte mit einem OutSystems-Team in Kuala Lumpur umgesetzt sowie erworbenes Know-how in Azure DevOps dokumentiert und per proaktiver Handover-Checkliste (inkl. Management-Abgleich und Live-Übergaben) sauber abgeschlossen.</li>
+            <li>Workflow-Automatisierung &amp; KI-Prototyping: Produktive Umsetzung einer automatisierten E-Mail-zu-Ticket-Pipeline mit Power Automate (Reduktion manueller Fehler, schnellere Support-Abläufe) sowie Konzeption und interne Validierung eines 1st-Level-Support-Chatbots (PoC) mit Microsoft Copilot Studio.</li>
+            <li>Revisionssicheres Backlog-Management &amp; Tool-Migration: Audit-sichere Dokumentation und agiles Backlog-Management in Jira, Confluence und Azure DevOps inklusive Begleitung der Tool-Migration von Jira zu Azure DevOps und Team-Enablement.</li>
+            <li>Agile Transformation &amp; globale Zusammenarbeit: Mitbegleitung der Scrum-Wiedereinführung im internationalen Team (Ø 12 Personen, 10 Nationalitäten, u. a. Kuala Lumpur) sowie kontinuierliches Stakeholder-Alignment (u. a. Kuala Lumpur &amp; Montevideo).</li>
+            <li>Interims-Teamführung, Team-Schutz &amp; Mentoring (06/2023 – 06/2024): Einjährige fachliche Führung (Servant Leadership) während Vakanz des Functional Managers nach Reorganisation &amp; 5 Teamabgängen; Abschirmung des Dev-Teams vor unstrukturierten Direkt-Eskalationen, proaktives Termin-/Risikomanagement und fachliche Bug-Klärung, Moderation von Retrospektiven, aktive Mitwirkung im Recruiting sowie Onboarding und Coaching von Developern und neuen PO-Kolleg:innen.</li>
           </ul>
         </article>
 
@@ -625,17 +600,18 @@
           </h2>
           <div class="space-y-2 text-sm text-slate-300">
             <div><strong class="text-white">Product, Agile &amp; Delivery:</strong> Scrum, Kanban, Agiles Projektmanagement,
-              Servant Leadership, Product Discovery, Anforderungsmanagement, User Story Mapping, MVP-Scoping,
-              Roadmap-Priorisierung, Enterprise-Workflows, Stakeholder Alignment</div>
+              Servant Leadership, Mentoring &amp; Onboarding, Retrospektiven-Moderation, Product Discovery,
+              Anforderungsmanagement, User Story Mapping, MVP-Scoping, Roadmap-Priorisierung, Stakeholder Alignment</div>
             <div><strong class="text-white">Daten &amp; Analytics:</strong> Wirtschaftsmathematik (Statistik &amp;
-              Modellierung), SQL (Datenvalidierung &amp; Reporting), Python (ETL-Skripte), Metabase, Datenqualität,
-              relationale Datenstrukturen, Single Source of Truth</div>
+              Modellierung), SQL (Datenvalidierung &amp; Reporting), Python (ETL-Skripte), Metabase, Power BI, Tableau,
+              Datenqualität, relationale Datenstrukturen, Single Source of Truth</div>
             <div><strong class="text-white">Plattform &amp; Schnittstellen:</strong> BPMN (Camunda), Workflow-Orchestrierung,
-              API-Integrationen (REST), Multi-Tenant-Systeme, Datenmigrationen, Systemkonsolidierung</div>
-            <div><strong class="text-white">KI &amp; Automatisierung:</strong> Low-Code / No-Code, Power Automate, Copilot
-              Studio, GitHub Copilot, Prompt Engineering, AI-Assisted Prototyping (Vibe Coding, Figma Make)</div>
-            <div><strong class="text-white">Tools &amp; Delivery:</strong> Jira, Confluence, Azure DevOps, Figma, Metabase
-            </div>
+              API-Integrationen (REST), SAP-Schnittstellen (SAP PI/PO), Multi-Tenant-Systeme, Datenmigrationen,
+              Systemkonsolidierung</div>
+            <div><strong class="text-white">KI &amp; Automatisierung:</strong> Low-Code / No-Code (OutSystems, Intrexx),
+              Power Automate, Copilot Studio, GitHub Copilot, Prompt Engineering, AI-Assisted Prototyping (Vibe Coding,
+              Figma Make)</div>
+            <div><strong class="text-white">Tools &amp; Delivery:</strong> Jira, Confluence, Azure DevOps, Figma, Metabase</div>
           </div>
         </section>
 
@@ -684,12 +660,13 @@
           atsMode: '<i class="fa-solid fa-file-lines mr-1.5"></i> ATS',
           print: '<i class="fa-solid fa-print"></i> PDF / Drucken',
           copy: '<i class="fa-solid fa-copy"></i> Text kopieren',
-          search: 'Skill oder Tool suchen (z.B. Camunda, Jira, Python)...',
+          search: 'Skill oder Tool suchen (z.B. Camunda, OutSystems, Python)...',
           stats: 'Quick Stats:',
           experienceStat: '6+ Jahre PO & PM XP',
           systemsStat: '80 ➔ 10+ Systemreduzierung',
           certificationStat: 'PSM II zertifiziert',
           location: 'Berlin, Deutschland',
+          availability: 'Ab sofort verfügbar',
           linkedin: 'LinkedIn-Profil',
           email: 'E-Mail',
           profile: 'TRAINER PROFIL:',
@@ -711,12 +688,13 @@
           atsMode: '<i class="fa-solid fa-file-lines mr-1.5"></i> ATS',
           print: '<i class="fa-solid fa-print"></i> Print / PDF',
           copy: '<i class="fa-solid fa-copy"></i> Copy text',
-          search: 'Search skill or tool (e.g. Camunda, Jira, Python)...',
+          search: 'Search skill or tool (e.g. Camunda, OutSystems, Python)...',
           stats: 'Quick stats:',
           experienceStat: '6+ years PO & PM experience',
           systemsStat: '80 ➔ 10+ systems consolidated',
           certificationStat: 'PSM II certified',
           location: 'Berlin, Germany',
+          availability: 'Immediately available',
           linkedin: 'LinkedIn Profile',
           email: 'Email',
           profile: 'TRAINER PROFILE:',
@@ -745,22 +723,22 @@
             'Led end-to-end delivery of business-critical B2B tools, including the design and delivery of REST APIs and data harmonization (SugarCRM) in multi-tenant environments.',
             'Reactivated blocked core processes through 10+ stakeholder workshops and rapid prototyping, enabling fast alignment and validation with users.',
             'Delivered a critical DARZ renewal process within one month by clarifying responsibilities and establishing end-to-end testing.',
-            'Led the Telekom API integration, refined domain validation processes through UX prototypes, and built interactive prototypes (Figma Make).',
-            'Used AI-assisted requirements analysis and interactive prototyping to resolve ambiguities early and measurably shorten alignment and development cycles.'
+            'Led the Telekom API integration and refined domain validation processes through UX prototypes.',
+            'AI-Assisted Prototyping & Acceptance Criteria: Built and iteratively refined interactive prototypes in Figma Make directly with stakeholders; the underlying prompts served as precise, pre-validated acceptance criteria for engineering, measurably shortening alignment cycles.',
+            'Conflict Resolution & Continuous Improvement: Proactively resolved cross-team and interface conflicts through open dialogue with management and peers, established transparent communication channels, and initiated post-project retrospectives for continuous improvement.'
           ]
         ],
         [
           'Scrum Product Owner – Enterprise Platforms & Automation',
           'BASF Services Europe GmbH • Berlin, Germany',
           [
-            'Identified and prioritized key user pain points across business units, translating them into structured user stories, measurable MVP criteria, and standardized Camunda BPMN workflows.',
-            'Consolidated the enterprise system landscape from 80 to 10+ systems, including defining and managing technical migration criteria ahead of system retirements.',
-            'Independently analyzed legacy relational data via SQL (AI-assisted with GitHub Copilot) to uncover data inconsistencies early and support low-risk system replacements.',
-            'Implemented a production email-to-ticket automation pipeline with Power Automate, reducing manual transfer errors and accelerating support workflows.',
-            'Designed, built, and internally validated a first-level support chatbot Proof of Concept (PoC) with Microsoft Copilot Studio to evaluate self-service potential.',
-            'Maintained audit-ready documentation and agile backlog management across Jira, Confluence, and Azure DevOps, including supporting the tool migration from Jira to Azure DevOps and team enablement.',
-            'Supported the reintroduction of Scrum in an international team (~12 people, 10 nationalities, incl. team members in Kuala Lumpur) and maintained ongoing alignment with global stakeholders (incl. Kuala Lumpur and Montevideo).',
-            'Interim Team Leadership & Recruiting (2023): Assumed direct functional leadership (Servant Leadership) during a nearly one-year functional manager vacancy following a reorg and 5 team departures; stabilized the team, delivered the migration project, and actively supported hiring new team members.'
+            'System Consolidation, BPMN & Hands-on Delivery: Consolidated the enterprise system landscape from 80 to 10+ systems (Intrexx & OutSystems, Camunda BPMN) based on user pain-point analysis, clear user stories, and MVP criteria; stepped in to implement Intrexx UI adjustments directly during a frontend capacity bottleneck to keep the migration on track.',
+            'Enterprise Interfaces & Data Validation (SAP PI/PO & SQL): Collaborated with the Data Integration Layer team to specify privacy-compliant SAP PI/PO interface extensions for the IFAS database exchange (pull-only architecture), and conducted targeted SQL legacy data analyses (with GitHub Copilot) alongside app owners ahead of system retirements.',
+            'OutSystems Transition & Handover (from 04/2024): Completed OutSystems PO training after a corporate cost-saving shift, navigated the move from team-managed Intrexx to centrally governed OutSystems (permissions/governance), co-delivered central projects with an OutSystems team in Kuala Lumpur, and documented all know-how in Azure DevOps—completing a proactive handover checklist with management sign-off and live transition calls.',
+            'Workflow Automation & AI Prototyping: Implemented a production email-to-ticket automation pipeline with Power Automate (fewer manual errors, faster support) and built/internally validated a 1st-level support chatbot PoC with Microsoft Copilot Studio.',
+            'Audit-Ready Backlog & Tool Migration: Maintained audit-ready documentation and agile backlog management across Jira, Confluence, and Azure DevOps, including supporting the Jira-to-Azure-DevOps migration and team enablement.',
+            'Agile Transformation & Global Collaboration: Supported Scrum’s reintroduction in an international team (~12 people, 10 nationalities, incl. Kuala Lumpur) and maintained continuous global stakeholder alignment (incl. Kuala Lumpur & Montevideo).',
+            'Interim Leadership, Team Shielding & Mentoring (06/2023 – 06/2024): Assumed one year of functional leadership (Servant Leadership) during a functional manager vacancy after a reorg and 5 departures; shielded developers from unstructured direct escalations, proactively managed tight deadlines and bug clarifications, facilitated retrospectives, supported recruiting, and coached developers and new PO colleagues.'
           ]
         ],
         [
@@ -790,10 +768,10 @@
         ]
       ],
       skills: [
-        '<strong class="text-white">Product, Agile &amp; Delivery:</strong> Scrum, Kanban, agile project management, servant leadership, product discovery, requirements management, user story mapping, MVP scoping, roadmap prioritization, enterprise workflows, stakeholder alignment',
-        '<strong class="text-white">Data &amp; Analytics:</strong> Business mathematics (statistics &amp; modeling), SQL (data validation &amp; reporting), Python (ETL scripts), Metabase, data quality, relational data structures, single source of truth',
-        '<strong class="text-white">Platforms &amp; Integrations:</strong> BPMN (Camunda), workflow orchestration, API integrations (REST), multi-tenant systems, data migrations, system consolidation',
-        '<strong class="text-white">AI &amp; Automation:</strong> Low-Code / No-Code, Power Automate, Copilot Studio, GitHub Copilot, prompt engineering, AI-assisted prototyping (vibe coding, Figma Make)',
+        '<strong class="text-white">Product, Agile &amp; Delivery:</strong> Scrum, Kanban, agile project management, servant leadership, mentoring &amp; onboarding, retrospective facilitation, product discovery, requirements management, user story mapping, MVP scoping, roadmap prioritization, stakeholder alignment',
+        '<strong class="text-white">Data &amp; Analytics:</strong> Business mathematics (statistics &amp; modeling), SQL (data validation &amp; reporting), Python (ETL scripts), Metabase, Power BI, Tableau, data quality, relational data structures, single source of truth',
+        '<strong class="text-white">Platforms &amp; Integrations:</strong> BPMN (Camunda), workflow orchestration, API integrations (REST), SAP integrations (SAP PI/PO), multi-tenant systems, data migrations, system consolidation',
+        '<strong class="text-white">AI &amp; Automation:</strong> Low-Code / No-Code (OutSystems, Intrexx), Power Automate, Copilot Studio, GitHub Copilot, prompt engineering, AI-assisted prototyping (vibe coding, Figma Make)',
         '<strong class="text-white">Tools &amp; Delivery:</strong> Jira, Confluence, Azure DevOps, Figma, Metabase'
       ],
       education: [
@@ -814,28 +792,27 @@
         location: '📍 Standort: Berlin',
         education: '🎓 B.Sc. TU Berlin',
         abilities: [
-          ['Discovery & Pain-Point Alchemy', 'Verwandelt komplexe Nutzer- und Fachbereichsschmerzpunkte über gezielte Discovery-Workshops und Rapid Prototyping in validierte MVP-Architekturen mit messbarem Geschäftswert.'],
-          ['Data & AI Workflow Fusion', 'Verbindet quantitative Datenmodelle (Wirtschaftsmathematik, SQL mit Copilot, Metabase), Low-Code-Automatisierung (Power Automate, Copilot Studio) und AI-Assisted Prototyping (Vibe Coding) für schnelle Web-MVPs und datengetriebene Roadmap-Entscheidungen.']
+          ['Servant Leadership & Delivery Unblock', 'Stabilisiert internationale Teams im Wandel (1 Jahr Interims-Führung, Recruiting & Mentoring), schirmt Dev-Teams vor Direkt-Eskalationen ab, löst Konflikte transparent und macht blockierte Projekte wieder lieferfähig.'],
+          ['Low-Code, BPMN & AI Prototyping', 'Verbindet BPMN-Prozessdesign (Camunda), Enterprise-Low-Code (Power Automate, Intrexx/OutSystems) und datenschutzkonforme Schnittstellen (SAP PI/PO, REST) mit iterativem Figma-Make-Prototyping – inklusive direkt validierter Akzeptanzkriterien.']
         ],
         moves: [
           [
             'Multi-Tenant & E2E-Zertifikatsfreischaltung',
             '<strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)',
             [
-              'Reaktivierung blockierter Multi-Tenant-Projekte via 10+ Workshops & SugarCRM-Harmonisierung.',
-              'End-to-End-Steuerung geschäftskritischer Zertifikatstools; DARZ-Renewal-Prozess binnen 30 Tagen stabilisiert.',
-              'Konzeption der Telekom-API-Integration & Rapid UX-Prototyping mit Figma Make.'
+              'Multi-Tenant-Unblock via 10+ Workshops, SugarCRM-Harmonisierung & DARZ-Renewal binnen 30 Tagen.',
+              'Telekom-API konzipiert; Figma-Make-Prototypen iteriert & Prompts direkt als Akzeptanzkriterien validiert.',
+              'Team- & Schnittstellenkonflikte transparent gelöst sowie Projekt-Retrospektiven zur Verbesserung initiiert.'
             ]
           ],
           [
             'Systemkonsolidierung (80 ➔ 10+)',
             '<strong>BASF Services Europe GmbH</strong> (11/2021 – 08/2025)',
             [
-              'Systemlandschaft von 80 auf 10+ Systeme konsolidiert; Anwender-Pain-Points in BPMN (Camunda) überführt.',
-              'Vorbereitung von Toolwechseln: Eigenständige relationale Datenanalyse & Reports via SQL (mit Copilot).',
-              'Automatisierung & KI: Produktive E-Mail-zu-Ticket-Pipeline (Power Automate) umgesetzt & 1st-Level-Support-Chatbot (Copilot Studio, PoC) intern validiert.',
-              'Agile & Global: Scrum-Wiedereinführung im internationalen Team (10 Nationalitäten, inkl. Kuala Lumpur) sowie Stakeholder-Alignment (u. a. Kuala Lumpur & Montevideo).',
-              'Servant Leadership & Hiring: Team fast 1 Jahr ohne Functional Manager durch Reorg & 5 Abgänge stabilisiert, Migration abgeschlossen & Recruiting mitgestaltet.'
+              'Migration & Tech: 80 auf 10+ Systeme konsolidiert (Intrexx/Camunda BPMN, SAP PI/PO für IFAS); punktuelle SQL-Analysen mit App-Ownern & Hands-on-UI-Support in Intrexx.',
+              'OutSystems & Handover (ab 04/2024): Training absolviert, zentrale Governance geklärt, Projekte mit Kuala Lumpur umgesetzt & Know-how/Offboarding in Azure DevOps dokumentiert.',
+              'Automation & KI: Produktive Power-Automate-Pipeline (E-Mail-zu-Ticket) & Copilot-Studio-Chatbot (PoC) validiert.',
+              'Servant Leadership (06/2023–06/2024): 1 Jahr Interims-Führung (10 Nationen, Reorg & 5 Abgänge), Dev-Team-Schutz, Retrospektiven, Recruiting & Mentoring.'
             ]
           ],
           [
@@ -849,41 +826,40 @@
           ]
         ],
         inventory: [
-          ['Product, Agile & Delivery:', 'Scrum, Kanban, Agiles PM, Product Discovery, Servant Leadership, MVP-Scoping'],
-          ['Daten & Analytics:', 'Wirtschaftsmathematik, SQL, Python (ETL), Metabase, Datenqualität, Single Source of Truth'],
-          ['Plattformen & Workflows:', 'BPMN (Camunda), Workflow-Orchestrierung, REST-API, Multi-Tenant, Systemkonsolidierung'],
-          ['KI, Low-Code & Sprachen:', 'Low-Code/No-Code, Power Automate, Copilot Studio, AI-Prototyping, Jira | DE & CN (Muttersprache), EN (C1)']
+          ['Agilität & Delivery:', 'Scrum, Kanban, Product Discovery, Servant Leadership, Mentoring, Retrospektiven'],
+          ['Daten & Analytics:', 'Wirtschaftsmathematik, SQL, Python (ETL), Metabase, Power BI, Tableau, Datenqualität'],
+          ['Plattformen & Schnittstellen:', 'BPMN (Camunda), SAP PI/PO, REST-API, Multi-Tenant, Systemkonsolidierung'],
+          ['Low-Code, KI & Sprachen:', 'Power Automate, Copilot Studio, OutSystems, Intrexx, Figma Make | DE & CN (Muttersprache), EN (C1)']
         ],
         footer: ['Schwäche: ', 'Silo-Denken ×2', 'Resistenz: ', 'Scope Creep -30', 'Rückzugskosten: '],
-        flavor: '"Ein extrem anpassungsfähiger Senior PO. Bekannt dafür, blockierte Projekte mit präziser Kommunikation und KI-Tools in Höchstgeschwindigkeit freizuschalten."'
+        flavor: '"Analytische Brückenbauerin zwischen Business, Dev & Low-Code – bekannt dafür, internationale Teams im Wandel zu stabilisieren und blockierte Enterprise-Projekte verlässlich ins Ziel zu bringen."'
       },
       en: {
         stage: 'Stage 2 • Senior Evolution',
         location: '📍 Location: Berlin',
         education: '🎓 B.Sc. TU Berlin',
         abilities: [
-          ['Discovery & Pain-Point Alchemy', 'Transforms complex user and stakeholder pain points through targeted discovery workshops and rapid prototyping into validated MVP architectures with measurable business value.'],
-          ['Data & AI Workflow Fusion', 'Combines quantitative data models (business mathematics, SQL with Copilot, Metabase), low-code automation (Power Automate, Copilot Studio), and AI-assisted prototyping (vibe coding) to build fast web MVPs and drive data-informed roadmap decisions.']
+          ['Servant Leadership & Delivery Unblock', 'Stabilizes international teams through change (1 year interim leadership, recruiting & mentoring), shields dev teams from direct escalations, resolves conflicts transparently, and unblocks stalled projects.'],
+          ['Low-Code, BPMN & AI Prototyping', 'Combines BPMN process design (Camunda), enterprise low-code (Power Automate, Intrexx/OutSystems), and privacy-compliant interfaces (SAP PI/PO, REST) with iterative Figma Make prototyping—turning prompts directly into validated acceptance criteria.']
         ],
         moves: [
           [
             'Multi-Tenant & E2E Certificate Unblock',
             '<strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)',
             [
-              'Reactivated blocked multi-tenant projects through 10+ workshops and SugarCRM harmonization.',
-              'Led end-to-end delivery of business-critical certificate tools; stabilized the DARZ renewal process within 30 days.',
-              'Designed the Telekom API integration and rapid UX prototypes with Figma Make.'
+              'Multi-tenant unblock via 10+ workshops, SugarCRM harmonization & DARZ renewal live within 30 days.',
+              'Designed Telekom API; iterated Figma Make prototypes & used prompts directly as validated acceptance criteria.',
+              'Resolved cross-team conflicts transparently and initiated post-project retrospectives for continuous improvement.'
             ]
           ],
           [
             'System Consolidation (80 ➔ 10+)',
             '<strong>BASF Services Europe GmbH</strong> (11/2021 – 08/2025)',
             [
-              'Consolidated the system landscape from 80 to 10+ systems and translated user pain points into BPMN (Camunda).',
-              'Prepared tool migrations through independent relational data analysis and SQL reporting with Copilot.',
-              'Automation & AI: Built a production email-to-ticket pipeline (Power Automate) & internally validated a 1st-level support chatbot PoC (Copilot Studio).',
-              'Agile & Global: Supported Scrum’s reintroduction in an international team (10 nationalities, incl. Kuala Lumpur) and aligned global stakeholders (incl. Kuala Lumpur & Montevideo).',
-              'Servant Leadership & Hiring: Stabilized the team for nearly a year without a functional manager through a reorg & 5 departures, completed the migration & supported hiring.'
+              'Migration & Tech: Consolidated 80 to 10+ systems (Intrexx/Camunda BPMN, SAP PI/PO for IFAS); targeted SQL analyses with app owners & hands-on Intrexx UI support.',
+              'OutSystems & Handover (from 04/2024): Completed training, navigated central governance, co-delivered projects with Kuala Lumpur & documented know-how/offboarding in Azure DevOps.',
+              'Automation & AI: Built a production Power Automate email-to-ticket pipeline & internally validated a Copilot Studio chatbot PoC.',
+              'Servant Leadership (06/2023–06/2024): 1 year interim leadership (10 nationalities, reorg & 5 departures), dev-team shielding, retrospectives, recruiting & mentoring.'
             ]
           ],
           [
@@ -897,13 +873,13 @@
           ]
         ],
         inventory: [
-          ['Product, Agile & Delivery:', 'Scrum, Kanban, Agile PM, product discovery, servant leadership, MVP scoping'],
-          ['Data & Analytics:', 'Business mathematics, SQL, Python (ETL), Metabase, data quality, single source of truth'],
-          ['Platforms & Workflows:', 'BPMN (Camunda), workflow orchestration, REST API, multi-tenant systems, system consolidation'],
-          ['AI, Low-Code & Languages:', 'Low-Code/No-Code, Power Automate, Copilot Studio, AI prototyping, Jira | German & Chinese (native), English (C1)']
+          ['Agility & Delivery:', 'Scrum, Kanban, Product Discovery, Servant Leadership, Mentoring, Retrospectives'],
+          ['Data & Analytics:', 'Business Mathematics, SQL, Python (ETL), Metabase, Power BI, Tableau, Data Quality'],
+          ['Platforms & Integrations:', 'BPMN (Camunda), SAP PI/PO, REST API, Multi-Tenant, System Consolidation'],
+          ['Low-Code, AI & Languages:', 'Power Automate, Copilot Studio, OutSystems, Intrexx, Figma Make | DE & CN (native), EN (C1)']
         ],
         footer: ['Weakness: ', 'Silo thinking ×2', 'Resistance: ', 'Scope creep -30', 'Retreat cost: '],
-        flavor: '"An exceptionally adaptable Senior Product Owner, known for unlocking blocked projects through precise communication and AI tools at high speed."'
+        flavor: '"Analytical bridge-builder between Business, Dev & Low-Code—known for stabilizing international teams through change and reliably delivering complex enterprise projects."'
       }
     };
 
@@ -920,7 +896,6 @@
       languages: Array.from(document.querySelectorAll('#ats-view > section:last-child span'), (item) => item.innerHTML)
     };
 
-    // Safely rebuilds a <ul> list from an array of strings to avoid index mismatches
     function renderBulletList(ulElement, bullets) {
       if (!ulElement || !Array.isArray(bullets)) return;
       ulElement.innerHTML = '';
@@ -950,6 +925,7 @@
       document.getElementById('quick-stat-systems').textContent = content.ui.systemsStat;
       document.getElementById('quick-stat-certification').textContent = content.ui.certificationStat;
       document.getElementById('ats-location').textContent = content.ui.location;
+      document.getElementById('ats-availability').textContent = content.ui.availability;
       document.getElementById('ats-linkedin').textContent = content.ui.linkedin;
       document.getElementById('ats-email-label').textContent = content.ui.email;
       document.querySelector('.pokemon-card .text-amber-900.block').innerHTML = '<i class="fa-solid fa-compass mr-1"></i> ' + content.ui.profile;
@@ -1027,7 +1003,6 @@
     }
     setLanguage(savedLanguage);
 
-    // Mode Switching
     function toggleEmailAddress() {
       const emailAddress = document.getElementById('ats-email-address');
       const isExpanded = document.getElementById('ats-email-toggle').getAttribute('aria-expanded') === 'true';
@@ -1054,12 +1029,9 @@
       }
     }
 
-    // Robuster Druck-Handler mit Mehrebenen-Fallback
     function printCV() {
-      // 1. Zuerst in den sauberen ATS-Modus schalten
       switchMode('ats');
 
-      // 2. Versuch, eine druckfertige Ansicht in einem neuen Fenster/Tab zu öffnen (umgeht Iframe-Sandbox-Sperren)
       try {
         const atsView = document.getElementById('ats-view').cloneNode(true);
         atsView.querySelector('#ats-email-address').classList.remove('hidden');
@@ -1113,7 +1085,6 @@
         console.warn("Pop-up Druckfenster blockiert, nutze direkten window.print Fallback.", e);
       }
 
-      // 3. Fallback: Direkter Browser-Druckbefehl
       showToast("ATS-Modus aktiv! Nutze Strg + P (Cmd + P) zum Speichern als PDF.");
       setTimeout(() => {
         try {
@@ -1124,7 +1095,6 @@
       }, 300);
     }
 
-    // Toast Benachrichtigungen
     function showToast(message) {
       let toast = document.getElementById('toast-notification');
       if (!toast) {
@@ -1143,7 +1113,6 @@
       }, 3500);
     }
 
-    // 3D Tilt Effect on Pokémon Card
     const card = document.getElementById('tilted-card');
     const holo = document.getElementById('holo');
 
@@ -1169,7 +1138,6 @@
       });
     }
 
-    // Keyword Filtering for Search
     function filterKeywords() {
       const query = document.getElementById('skill-search').value.toLowerCase();
       const items = document.querySelectorAll('.keyword-item, .pokemon-card div');
@@ -1188,7 +1156,6 @@
       });
     }
 
-    // Copy ATS Plain Text with Clipboard API & execCommand fallback
     function copyATSText(btn) {
       const atsText = document.getElementById('ats-view').innerText;
 
