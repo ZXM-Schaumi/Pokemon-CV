@@ -9,6 +9,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600;700&display=swap');
 
@@ -45,159 +46,44 @@
       pointer-events: none;
       mix-blend-mode: color-dodge;
     }
-
-    /* Druck-Styles für den ATS / KI-Modus */
+    @page { size: A4 portrait; margin: 12mm; }
     @media print {
-      @page {
-        margin: 12mm 10mm;
-        size: A4 portrait;
-      }
-
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      html,
-      body {
-        background-color: #0f172a !important;
-        color: #f8fafc !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-        min-height: 100% !important;
-      }
-
-      header,
-      .no-print,
-      .pokemon-card-wrapper,
-      #card-view,
-      .card-container,
-      #tilted-card,
-      #gemini-modal {
-        display: none !important;
-        visibility: hidden !important;
-        height: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      #ats-view>header {
-        display: block !important;
-        visibility: visible !important;
-        height: auto !important;
-      }
-
-      #ats-view .email-toggle {
-        display: none !important;
-      }
-
-      #ats-view .email-address,
-      #ats-view .email-address.hidden {
-        display: inline !important;
-        visibility: visible !important;
-        height: auto !important;
-      }
-
-      main {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
-      body div#ats-view,
-      body div#ats-view.hidden {
-        display: block !important;
-        visibility: visible !important;
-        background-color: #0f172a !important;
-        color: #f8fafc !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-        position: static !important;
-      }
-
-      #ats-view h1,
-      #ats-view .text-white {
-        color: #ffffff !important;
-      }
-
-      #ats-view h2,
-      #ats-view .text-amber-400 {
-        color: #f59e0b !important;
-      }
-
-      #ats-view .text-slate-300 {
-        color: #cbd5e1 !important;
-      }
-
-      #ats-view .text-slate-400 {
-        color: #94a3b8 !important;
-      }
-
-      #ats-view .border-slate-800 {
-        border-color: #334155 !important;
-      }
-
-      #ats-view .bg-amber-500\/10 {
-        background-color: rgba(245, 158, 11, 0.15) !important;
-        border-color: rgba(245, 158, 11, 0.4) !important;
-      }
-
-      article.keyword-item {
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-        margin-bottom: 1.25rem !important;
-      }
-
-      section {
-        page-break-inside: auto !important;
-        break-inside: auto !important;
-      }
-
-      body.print-card-mode {
-        background: white !important;
-      }
-
-      body.print-card-mode #ats-view,
-      body.print-card-mode #search-and-filter,
-      body.print-card-mode main > .no-print {
-        display: none !important;
-      }
-
-      body.print-card-mode #card-view,
-      body.print-card-mode .card-container,
-      body.print-card-mode #tilted-card {
-        display: block !important;
-        visibility: visible !important;
-        height: auto !important;
-        margin: 0 auto !important;
-        padding: 0 !important;
-        width: 170mm !important;
-        max-width: 170mm !important;
-      }
-
-      body.print-card-mode main {
-        width: 100% !important;
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      body.print-card-mode #tilted-card {
-        min-height: 238mm !important;
-        transform: none !important;
-        box-shadow: none !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      body.print-card-mode .holo-overlay {
-        display: none !important;
-      }
+      html, body { background: #fff !important; color: #172433 !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+      body > header, #search-and-filter, #card-view, #toast-notification { display: none !important; }
+      main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+      #ats-view { display: block !important; background: #fff !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; font: 9.5pt/1.24 Arial, sans-serif !important; }
+      #ats-view * { color: #172433 !important; background: transparent !important; box-shadow: none !important; opacity: 1 !important; font-family: Arial, sans-serif !important; letter-spacing: normal !important; }
+      #ats-view header { display: block !important; margin: 0 0 4mm !important; padding: 0 0 3mm !important; border-bottom: 1pt solid #315779 !important; }
+      #ats-view h1 { font-size: 21pt !important; line-height: 1.15 !important; margin: 0 0 1mm !important; }
+      #ats-view [data-role-title] { font-size: 11pt !important; font-weight: bold; color: #315779 !important; }
+      #ats-view h2 { font-size: 11pt !important; color: #315779 !important; border-bottom: .6pt solid #b8c5d1 !important; margin: 0 0 2mm !important; padding-bottom: 1mm !important; break-after: avoid; }
+      #ats-view h3 { font-size: 10pt !important; margin: 0 !important; break-after: avoid; }
+      #ats-view p, #ats-view li, #ats-view section > div { font-size: 9.5pt !important; line-height: 1.24 !important; }
+      #ats-view p { margin: 0 0 1.4mm !important; }
+      #ats-view section { margin: 0 0 3mm !important; }
+      #ats-view article { margin: 0 0 3mm !important; break-inside: avoid; }
+      #ats-view article > div:first-child { display: flex !important; flex-direction: row !important; justify-content: space-between !important; align-items: baseline !important; gap: 2mm !important; }
+      #ats-view article > div:first-child > span { flex-shrink: 0; font-size: 9pt !important; border: .5pt solid #b8c5d1 !important; background: #edf2f6 !important; padding: .5mm 1.5mm !important; color: #294762 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      #ats-view article > p { font-size: 9pt !important; color: #435568 !important; }
+      #ats-view ul { margin: 0 !important; padding-left: 4mm !important; }
+      #ats-view > div.grid ul { padding-left: 0 !important; }
+      #ats-view article ul { list-style: disc outside !important; }
+      #ats-view li { margin: 0 0 1mm !important; break-inside: avoid; }
+      #ats-view > div.grid { display: block !important; margin: 0 !important; }
+      #ats-view section > div > div { margin: 0 0 1mm !important; break-inside: avoid; }
+      #ats-view .language-item { break-inside: avoid; }
+      #ats-view #ats-email-toggle, #ats-view i { display: none !important; }
+      #ats-view #ats-email-address { display: inline !important; }
+      #ats-view * { box-sizing: border-box; }
+      #ats-view > header > div { display: flex !important; flex-wrap: wrap; gap: 1mm 4mm !important; margin: 2mm 0 0 !important; font-size: 9pt !important; }
+      #ats-view > header > div > span { display: inline !important; margin: 0 !important; }
+      #ats-view h2 { font-weight: 700 !important; }
+      #ats-view article > div:first-child > span { white-space: nowrap; border-radius: 2px; }
+      #ats-view ul { list-style: none; }
+      #ats-view > section:last-child > div { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 3mm !important; }
+      #ats-view .language-item { display: flex !important; flex-direction: column; }
+      #ats-view > div.grid > section { break-inside: avoid; }
+      #ats-view a { text-decoration: none !important; }
     }
   </style>
 </head>
@@ -206,8 +92,8 @@
   class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-amber-500 selection:text-black">
 
   <!-- Top Navigation & Controls -->
-  <header class="no-print sticky top-0 z-50 bg-slate-900/90 backdrop-blur border-b border-amber-500/30 px-4 py-3">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+  <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur border-b border-amber-500/30 px-4 py-3">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 items-center justify-items-center gap-4 xl:min-h-[60px] xl:grid-cols-[minmax(0,1fr)_auto_auto] xl:items-start xl:justify-items-stretch">
       <div class="flex items-center space-x-3">
         <div
           class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-black font-extrabold text-xl shadow-lg shadow-amber-500/30">
@@ -233,9 +119,9 @@
 
       <!-- Quick Action Buttons -->
       <div class="flex items-center space-x-2">
-        <button onclick="printCV()"
+        <button id="download-ats-pdf" onclick="downloadATSAsPDF()"
           class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700 flex items-center gap-2 transition hover:border-amber-500 cursor-pointer">
-          <i class="fa-solid fa-print"></i> PDF / Drucken
+          <i class="fa-solid fa-file-pdf"></i> ATS als PDF herunterladen
         </button>
         <button onclick="copyATSText(this)"
           class="px-3 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 text-xs font-medium rounded-lg border border-amber-500/30 flex items-center gap-2 cursor-pointer">
@@ -257,8 +143,8 @@
   <main class="max-w-6xl mx-auto p-4 md:p-8">
 
     <!-- SEARCH & FILTER BAR FOR RECRUITERS -->
-    <div
-      class="no-print mb-8 bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+    <div id="search-and-filter"
+      class="mb-8 bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
       <div class="relative w-full md:w-96">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-sm"></i>
         <input type="text" id="skill-search" onkeyup="filterKeywords()"
@@ -348,10 +234,10 @@
               <div class="flex items-center gap-2 mb-1">
                 <span
                   class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">Fähigkeit</span>
-                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Servant Leadership &amp; Delivery Unblock</h3>
+                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Leadership &amp; Delivery Recovery</h3>
               </div>
               <p class="text-xs text-slate-800 leading-relaxed">
-                <span class="card-ability-text">Stabilisiert internationale Teams im Wandel (1 Jahr Interims-Führung, Recruiting &amp; Mentoring), schirmt Dev-Teams vor Direkt-Eskalationen ab, löst Konflikte transparent und macht blockierte Projekte wieder lieferfähig.</span>
+                <span class="card-ability-text">Stabilisiert internationale Teams im Wandel, löst Konflikte konstruktiv und macht blockierte Projekte wieder lieferfähig.</span>
               </p>
             </div>
 
@@ -359,10 +245,10 @@
               <div class="flex items-center gap-2 mb-1">
                 <span
                   class="bg-purple-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">Fähigkeit</span>
-                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Low-Code, BPMN &amp; AI Prototyping</h3>
+                <h3 class="card-ability-title font-orbitron font-bold text-sm text-slate-900">Business &amp; Technology Fusion</h3>
               </div>
               <p class="text-xs text-slate-800 leading-relaxed">
-                <span class="card-ability-text">Verbindet BPMN-Prozessdesign (Camunda), Enterprise-Low-Code (Power Automate, Intrexx/OutSystems) und datenschutzkonforme Schnittstellen (SAP PI/PO, REST) mit iterativem Figma-Make-Prototyping – inklusive direkt validierter Akzeptanzkriterien.</span>
+                <span class="card-ability-text">Verbindet Prozessdesign, Systemintegration, Automatisierung und KI-gestütztes Prototyping, um komplexe Geschäftsanforderungen in validierte Lösungen zu überführen.</span>
               </p>
             </div>
           </div>
@@ -389,9 +275,9 @@
                 <strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)
               </p>
               <ul class="text-[11px] text-slate-800 space-y-0.5 list-disc list-inside">
-                <li>Multi-Tenant-Unblock via 10+ Workshops, SugarCRM-Harmonisierung &amp; DARZ-Renewal binnen 30 Tagen.</li>
-                <li>Telekom-API konzipiert; Figma-Make-Prototypen iteriert &amp; Prompts direkt als Akzeptanzkriterien validiert.</li>
-                <li>Team- &amp; Schnittstellenkonflikte transparent gelöst sowie Projekt-Retrospektiven zur Verbesserung initiiert.</li>
+                <li>Blockierte Multi-Tenant-Prozesse via 10+ Workshops reaktiviert &amp; DARZ-Renewal innerhalb eines Monats ausgeliefert.</li>
+                <li>Telekom-API &amp; SugarCRM-Harmonisierung gesteuert; Abstimmung via Figma Make beschleunigt.</li>
+                <li>Team- &amp; Schnittstellenkonflikte gelöst sowie Projekt-Retrospektiven etabliert.</li>
               </ul>
             </div>
 
@@ -410,10 +296,10 @@
                 <strong>BASF Services Europe GmbH</strong> (11/2021 – 08/2025)
               </p>
               <ul class="text-[11px] text-slate-800 space-y-0.5 list-disc list-inside">
-                <li>Migration &amp; Tech: 80 auf 10+ Systeme konsolidiert (Intrexx/Camunda BPMN, SAP PI/PO für IFAS); punktuelle SQL-Analysen mit App-Ownern &amp; Hands-on-UI-Support in Intrexx.</li>
-                <li>OutSystems &amp; Handover (ab 04/2024): Training absolviert, zentrale Governance geklärt, Projekte mit Kuala Lumpur umgesetzt &amp; Know-how/Offboarding in Azure DevOps dokumentiert.</li>
-                <li>Automation &amp; KI: Produktive Power-Automate-Pipeline (E-Mail-zu-Ticket) &amp; Copilot-Studio-Chatbot (PoC) validiert.</li>
-                <li>Servant Leadership (06/2023–06/2024): 1 Jahr Interims-Führung (10 Nationen, Reorg &amp; 5 Abgänge), Dev-Team-Schutz, Retrospektiven, Recruiting &amp; Mentoring.</li>
+                <li>Systemkonsolidierung: 80 auf 10+ Systeme reduziert (Intrexx, OutSystems, Camunda BPMN) &amp; SAP-PI/PO-Schnittstellen gesteuert.</li>
+                <li>Plattformtransformation &amp; Global Delivery: OutSystems-Wechsel fachlich gesteuert; internationale Umsetzung mit dem Team in Kuala Lumpur (Ø 12 Teammitglieder, 10 Nationalitäten).</li>
+                <li>Automation &amp; KI: Produktive Power-Automate-Pipeline &amp; Copilot-Studio-Chatbot (PoC) umgesetzt; SQL-Migrationsanalysen.</li>
+                <li>Servant Leadership (06/2023–06/2024): Eigeninitiativ fachliche Führungsaufgaben während Reorg übernommen; Team trotz 5 Abgängen stabilisiert, Recruiting &amp; Mentoring.</li>
               </ul>
             </div>
 
@@ -433,7 +319,7 @@
               </p>
               <ul class="text-[11px] text-slate-800 space-y-0.5 list-disc list-inside">
                 <li>Data Pipelines (Zeppelin Lab): Python-ETL-Automatisierung und Metabase-Dashboards zur Datenqualitätskontrolle aufgebaut.</li>
-                <li>Product Discovery (Dominion): Internes &amp; externes Stakeholder-Alignment sowie agiles Backlog-Management in Jira gesteuert.</li>
+                <li>Product Discovery &amp; Plattform (Dominion): Kundenportal (Angular, Kubernetes) sowie Backlog &amp; Sprints in Jira gesteuert; mehrsprachige WordPress-Firmenwebsite inkl. Domain- &amp; E-Mail-Setup aufgebaut.</li>
                 <li>Scrum-Einführung (.companion): Scrum, Jira &amp; Confluence im Data-Science-Team etabliert; Business-Anforderungen in Daten-Features übersetzt.</li>
               </ul>
             </div>
@@ -525,7 +411,7 @@
           PROFIL &amp; ZUSAMMENFASSUNG
         </h2>
         <p class="text-sm text-slate-300 leading-relaxed">
-          Senior Product Owner &amp; Technical Project Manager mit über 6 Jahren Erfahrung in der Steuerung, Skalierung und Migration komplexer B2B-Plattformen in regulierten Märkten. Fundiert durch einen B.Sc. in Wirtschaftsmathematik (TU Berlin) verbinde ich Product Discovery, Prozessoptimierung (BPMN) sowie daten- und KI-gestützte Automatisierung (SQL, Python, Power Automate, Copilot Studio) mit pragmatischem AI-Prototyping. Als analytische Schnittstelle zwischen Business, Engineering sowie Low-Code-/Automatisierungsteams stehe ich für klares Stakeholder-Alignment und Servant Leadership – insbesondere bei der Stabilisierung internationaler Teams im Wandel.
+          Senior Product Owner &amp; Technical Project Manager mit über 6 Jahren Erfahrung in der Entwicklung, Migration und Konsolidierung komplexer Enterprise- und B2B-Plattformen. Fundierter analytisch-technischer Hintergrund in Wirtschaftsmathematik, Prozessmodellierung, Datenanalyse und Automatisierung. Erfahren in der fachlichen Führung internationaler Teams, der Stabilisierung kritischer Projekte und der Steuerung von Transformationsprozessen. Verbindet Business-Anforderungen mit technischen Lösungen – für klare Produktverantwortung, fundierte Entscheidungen und verlässliche Lieferfähigkeit.
         </p>
       </section>
 
@@ -544,25 +430,15 @@
               – 02/2026</span>
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">Zertificon Solutions GmbH • Berlin, Deutschland</p>
-          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>End-to-End-Steuerung geschäftskritischer B2B-Tools; Konzeption und Auslieferung von Schnittstellen
-              (REST-APIs) sowie Datenharmonisierung (SugarCRM) in Multi-Tenant-Umgebungen.</li>
-            <li>Reaktivierung blockierter Kernprozesse über 10+ Stakeholder-Workshops und Rapid Prototyping zur schnellen
-              Abstimmung und Validierung mit Anwendern.</li>
-            <li>Kritischen DARZ-Renewal-Prozess durch Klärung von Verantwortlichkeiten und E2E-Testprozesse innerhalb
-              eines Monats erfolgreich ausgeliefert.</li>
-            <li>Telekom-API-Integration verantwortet und Domain-Validation-Prozesse mittels UX-Prototypen geschärft.</li>
-            <li>KI-gestütztes Prototyping &amp; Akzeptanzkriterien: Erstellung und iterative Nachschärfung interaktiver
-              Prototypen in Figma Make im direkten Abgleich mit Stakeholdern; die zugrunde liegenden Prompts dienten
-              zugleich als präzise, direkt validierte Akzeptanzkriterien für die Entwicklung und verkürzten
-              Abstimmungszyklen messbar.</li>
-            <li>Konfliktlösung &amp; Continuous Improvement: Proaktive Klärung von Schnittstellen- und Teamkonflikten durch
-              offene Gespräche mit Management und Kolleg:innen sowie Etablierung transparenter Kommunikationswege;
-              gezielte Initiierung von Retrospektiven nach Projektabschlüssen zur nachhaltigen Prozessverbesserung.</li>
+          <ul class="list-disc list-outside pl-5 text-sm text-slate-300 space-y-1.5">
+            <li><strong>Projektstabilisierung &amp; DARZ-Renewal:</strong> Blockierte B2B-Kernprozesse reaktiviert (10+ Stakeholder-Workshops); kritischen DARZ-Renewal-Prozess innerhalb eines Monats ausgeliefert.</li>
+            <li><strong>End-to-End-Plattformsteuerung:</strong> Weiterentwicklung geschäftskritischer B2B-Tools, REST-APIs und SugarCRM-Datenharmonisierung in Multi-Tenant-Umgebungen verantwortet.</li>
+            <li><strong>API-Integration &amp; KI-Prototyping:</strong> Telekom-API-Integration gesteuert und Abstimmungszyklen durch Rapid Prototyping mit Figma Make verkürzt.</li>
+            <li><strong>Stakeholder- &amp; Konfliktmanagement:</strong> Team- und Schnittstellenkonflikte mit Management und Fachbereichen gelöst; Projekt-Retrospektiven etabliert.</li>
           </ul>
         </article>
 
-        <!-- Role 2 (7 gewichtete Bullets) -->
+        <!-- Role 2 (6 gewichtete Bullets) -->
         <article class="keyword-item">
           <div class="flex flex-col md:flex-row justify-between md:items-center mb-1">
             <h3 class="font-bold text-base text-white">Scrum Product Owner – Enterprise Platforms &amp; Automation</h3>
@@ -571,14 +447,13 @@
               – 08/2025</span>
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">BASF Services Europe GmbH • Berlin, Deutschland</p>
-          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>Systemkonsolidierung, BPMN &amp; Hands-on Delivery: Konsolidierung der Enterprise-Systemlandschaft von 80 auf 10+ Systeme (Intrexx &amp; OutSystems, Camunda BPMN) auf Basis nutzerzentrierter Pain-Point-Analysen, klarer User Stories und MVP-Kriterien; bei personellem Frontend-Engpass eigenständige Übernahme von UI-Anpassungen in Intrexx zur Sicherung des Migrationsablaufs.</li>
-            <li>Enterprise-Schnittstellen &amp; Datenabsicherung (SAP PI/PO &amp; SQL): Spezifikation datenschutzkonformer Schnittstellenerweiterungen für den IFAS-Datenbankaustausch über SAP PI/PO mit dem Data-Integration-Layer-Team (Pull-Prinzip) sowie punktuelle SQL-Altdatenanalysen (mit GitHub Copilot) gemeinsam mit den jeweiligen App-Verantwortlichen vor gezielten Systemablösungen.</li>
-            <li>OutSystems-Transition &amp; Wissensübergabe (ab 04/2024): Nach konzernweiter Kostenspar-Entscheidung OutSystems-PO-Training absolviert, Übergang vom teaminternen Intrexx-Betrieb auf das zentral verwaltete OutSystems-Ökosystem gesteuert (Berechtigungen/Governance), zentrale Projekte mit einem OutSystems-Team in Kuala Lumpur umgesetzt sowie erworbenes Know-how in Azure DevOps dokumentiert und per proaktiver Handover-Checkliste (inkl. Management-Abgleich und Live-Übergaben) sauber abgeschlossen.</li>
-            <li>Workflow-Automatisierung &amp; KI-Prototyping: Produktive Umsetzung einer automatisierten E-Mail-zu-Ticket-Pipeline mit Power Automate (Reduktion manueller Fehler, schnellere Support-Abläufe) sowie Konzeption und interne Validierung eines 1st-Level-Support-Chatbots (PoC) mit Microsoft Copilot Studio.</li>
-            <li>Revisionssicheres Backlog-Management &amp; Tool-Migration: Audit-sichere Dokumentation und agiles Backlog-Management in Jira, Confluence und Azure DevOps inklusive Begleitung der Tool-Migration von Jira zu Azure DevOps und Team-Enablement.</li>
-            <li>Agile Transformation &amp; globale Zusammenarbeit: Mitbegleitung der Scrum-Wiedereinführung im internationalen Team (Ø 12 Personen, 10 Nationalitäten, u. a. Kuala Lumpur) sowie kontinuierliches Stakeholder-Alignment (u. a. Kuala Lumpur &amp; Montevideo).</li>
-            <li>Interims-Teamführung, Team-Schutz &amp; Mentoring (06/2023 – 06/2024): Einjährige fachliche Führung (Servant Leadership) während Vakanz des Functional Managers nach Reorganisation &amp; 5 Teamabgängen; Abschirmung des Dev-Teams vor unstrukturierten Direkt-Eskalationen, proaktives Termin-/Risikomanagement und fachliche Bug-Klärung, Moderation von Retrospektiven, aktive Mitwirkung im Recruiting sowie Onboarding und Coaching von Developern und neuen PO-Kolleg:innen.</li>
+          <ul class="list-disc list-outside pl-5 text-sm text-slate-300 space-y-1.5">
+            <li><strong>Fachliche Führung &amp; Teamstabilisierung (06/2023–06/2024):</strong> Während einer Management-Vakanz und Reorganisation eigeninitiativ fachliche Führungsaufgaben (Servant Leadership) übernommen, das Team trotz fünf personeller Abgänge stabilisiert sowie Recruiting und Coaching unterstützt.</li>
+            <li><strong>Systemkonsolidierung:</strong> Enterprise-Anwendungslandschaft von 80 auf 10+ Systeme konsolidiert; Produktumfang, MVP-Scope und Geschäftsprozesse gesteuert (Intrexx, OutSystems, Camunda BPMN 2.0).</li>
+            <li><strong>Plattformtransformation (Intrexx → OutSystems):</strong> Konzernweiten Plattformwechsel im Zuge einer Kostensparmaßnahme fachlich gesteuert; Governance, Berechtigungskonzept und internationale Projektumsetzung mit dem Team in Kuala Lumpur koordiniert.</li>
+            <li><strong>Internationale Delivery:</strong> Scrum-Wiedereinführung in einem Team mit durchschnittlich 12 Personen aus 10 Nationalitäten begleitet und globale Stakeholder (u. a. Kuala Lumpur, Montevideo) abgestimmt.</li>
+            <li><strong>Schnittstellen, Daten &amp; BI:</strong> SAP-PI/PO-Erweiterungen (IFAS) datenschutzkonform spezifiziert, Migrationen mit SQL-Analysen abgesichert und ein Power-BI-Dashboard zur Stakeholder-Transparenz aufgebaut.</li>
+            <li><strong>Automatisierung &amp; Governance:</strong> Power-Automate-Pipeline (E-Mail-zu-Ticket) produktiv umgesetzt, Copilot-Studio-Chatbot (PoC) validiert; auditgerechte Backlogs, Wissensbasis und Übergabe in Jira, Confluence und Azure DevOps verantwortet.</li>
           </ul>
         </article>
 
@@ -591,48 +466,47 @@
               – 07/2021</span>
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">.companion Strategieberatung GmbH • Berlin, Deutschland</p>
-          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>Business ↔ Data Science: Fachanforderungen in Datenmodelle &amp; Features übersetzt (Scope &amp; Machbarkeit).</li>
-            <li>Validierung: Stakeholder-Pain-Points analysiert und Analyse-Features via Timeboxing validiert.</li>
-            <li>Scrum-Einführung &amp; Agile Setup: Einführung von Scrum im Data-Science-Team inklusive Konfiguration von
-              Jira &amp; Confluence sowie Aufbau und Moderation aller Scrum-Events zur Etablierung transparenter
-              Arbeitsprozesse.</li>
+          <ul class="list-disc list-outside pl-5 text-sm text-slate-300 space-y-1.5">
+            <li><strong>Anforderungsanalyse:</strong> Fachanforderungen mit dem Data-Science-Team in Datenmodelle und Features übersetzt; Umfang und Machbarkeit geklärt.</li>
+            <li><strong>Feature-Validierung &amp; BI:</strong> Bedarfe der Stakeholder analysiert, Analyse-Features im Timeboxing validiert sowie eigenständig ein Power-BI-Dashboard zur Kennzahlenaufbereitung aufgebaut.</li>
+            <li><strong>Scrum-Einführung:</strong> Scrum eingeführt, Jira und Confluence eingerichtet sowie alle Scrum-Events zur Etablierung transparenter Arbeitsweisen moderiert.</li>
           </ul>
         </article>
 
         <!-- Role 4 -->
         <article class="keyword-item">
           <div class="flex flex-col md:flex-row justify-between md:items-center mb-1">
-            <h3 class="font-bold text-base text-white">Scrum Product Owner (Plattform)</h3>
+            <h3 class="font-bold text-base text-white">Scrum Product Owner – Kundenportal &amp; Web-Plattform</h3>
             <span
               class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">09/2019
               – 12/2020</span>
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">Dominion Inc. • Berlin, Deutschland</p>
-          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>Internes und externes Stakeholder-Alignment im Rahmen der Product Discovery zur Schärfung und Priorisierung von Produktanforderungen.</li>
-            <li>Product Backlog Management und Sprint-Planung mit Atlassian Jira.</li>
+          <ul class="list-disc list-outside pl-5 text-sm text-slate-300 space-y-1.5">
+            <li><strong>Kundenportal:</strong> Weiterentwicklung mit Angular Reactive Frontend, Datenbank und Kubernetes-Backend gesteuert; Product Backlog und Sprint-Planung in Atlassian Jira verantwortet.</li>
+            <li><strong>Product Discovery:</strong> Interne und externe Stakeholder abgestimmt sowie Produktanforderungen geklärt und priorisiert.</li>
+            <li><strong>Website:</strong> Mehrsprachige WordPress-Unternehmenswebsite eigenständig aufgebaut und betrieben; Sprach-Plugin, Domain und E-Mail verwaltet.</li>
           </ul>
         </article>
 
         <!-- Role 5 -->
         <article class="keyword-item">
           <div class="flex flex-col md:flex-row justify-between md:items-center mb-1">
-            <h3 class="font-bold text-base text-white">Data Manager</h3>
+            <h3 class="font-bold text-base text-white">Data Manager - LessorFinder</h3>
             <span
               class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">06/2018
               – 06/2019</span>
           </div>
           <p class="text-xs text-slate-400 mb-2 font-medium">Zeppelin Lab GmbH • Berlin, Deutschland</p>
-          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-            <li>Datenmanagement &amp; Automatisierung von Datenbankprozessen mittels Python Skripten (ETL).</li>
-            <li>Datenanalyse und Qualitätskontrolle mit Metabase &amp; Kanban.</li>
+          <ul class="list-disc list-outside pl-5 text-sm text-slate-300 space-y-1.5">
+            <li><strong>Datenpipelines:</strong> Datenbankprozesse mit Python-ETL-Skripten automatisiert.</li>
+            <li><strong>Datenqualität:</strong> Daten mit Metabase analysiert und im Kanban-Prozess geprüft.</li>
           </ul>
         </article>
       </section>
 
       <!-- SKILLS & ZERTIFIZIERUNGEN -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+      <div class="grid grid-cols-1 gap-8 mb-8">
 
         <!-- Skills -->
         <section>
@@ -640,19 +514,11 @@
             FÄHIGKEITEN &amp; METHODEN
           </h2>
           <div class="space-y-2 text-sm text-slate-300">
-            <div><strong class="text-white">Product, Agile &amp; Delivery:</strong> Scrum, Kanban, Agiles Projektmanagement,
-              Servant Leadership, Mentoring &amp; Onboarding, Retrospektiven-Moderation, Product Discovery,
-              Anforderungsmanagement, User Story Mapping, MVP-Scoping, Roadmap-Priorisierung, Stakeholder Alignment</div>
-            <div><strong class="text-white">Daten &amp; Analytics:</strong> Wirtschaftsmathematik (Statistik &amp;
-              Modellierung), SQL (Datenvalidierung &amp; Reporting), Python (ETL-Skripte), Metabase, Power BI, Tableau,
-              Datenqualität, relationale Datenstrukturen, Single Source of Truth</div>
-            <div><strong class="text-white">Plattform &amp; Schnittstellen:</strong> BPMN (Camunda), Workflow-Orchestrierung,
-              API-Integrationen (REST), SAP-Schnittstellen (SAP PI/PO), Multi-Tenant-Systeme, Datenmigrationen,
-              Systemkonsolidierung</div>
-            <div><strong class="text-white">KI &amp; Automatisierung:</strong> Low-Code / No-Code (OutSystems, Intrexx),
-              Power Automate, Copilot Studio, GitHub Copilot, Prompt Engineering, AI-Assisted Prototyping (Vibe Coding,
-              Figma Make)</div>
-            <div><strong class="text-white">Tools &amp; Delivery:</strong> Jira, Confluence, Azure DevOps, Figma, Metabase</div>
+            <div><strong class="text-white">Produkt &amp; Agilität:</strong> Scrum, Kanban, Product Discovery, Anforderungsmanagement, User Story Mapping, MVP-Scoping, Roadmap-Priorisierung, Stakeholder Management, agiles Projektmanagement, Servant Leadership, Mentoring, Onboarding, Retrospektiven</div>
+            <div><strong class="text-white">Datenanalyse:</strong> Wirtschaftsmathematik, Statistik &amp; Modellierung, SQL (Datenvalidierung, Reporting), Python (ETL), Metabase, Power BI, Tableau, Datenqualität, relationale Datenstrukturen, Single Source of Truth</div>
+            <div><strong class="text-white">Plattformen &amp; Schnittstellen:</strong> BPMN 2.0 (Camunda), Workflow-Orchestrierung, REST API, SAP PI/PO, Multi-Tenant-Systeme, Datenmigration, Systemkonsolidierung</div>
+            <div><strong class="text-white">KI &amp; Automatisierung:</strong> Low-Code (OutSystems, Intrexx), Power Automate, Copilot Studio, GitHub Copilot, Prompt Engineering, KI-Prototyping (Figma Make)</div>
+            <div><strong class="text-white">Tools:</strong> Jira, Confluence, Azure DevOps, Figma</div>
           </div>
         </section>
 
@@ -663,14 +529,14 @@
           </h2>
           <ul class="text-sm text-slate-300 space-y-2">
             <li>
-              <strong class="text-white">Professional Scrum Master II (PSM II)</strong>
+              <strong class="text-white">Professional Scrum Master II (PSM II)</strong> – Scrum.org (2026)
             </li>
             <li>
-              <strong class="text-white">PSM &amp; PSPO Advanced Training (2026):</strong> KnOot Academy (BANI, Zombie Scrum
+              <strong class="text-white">PSM &amp; PSPO Advanced Training (2026)</strong> – KnOot Academy (BANI, Zombie Scrum
               Survival, Agile Maturity Level, Scaled Agile, Customer Journey, Konfliktmanagement)
             </li>
             <li>
-              <strong class="text-white">B.Sc. Wirtschaftsmathematik (2016):</strong> Technische Universität Berlin
+              <strong class="text-white">B.Sc. Wirtschaftsmathematik (2016)</strong> – Technische Universität Berlin
             </li>
           </ul>
         </section>
@@ -682,10 +548,10 @@
         <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider border-b border-slate-800 pb-2 mb-3">
           SPRACHEN
         </h2>
-        <div class="flex gap-6 text-sm text-slate-300">
-          <span><strong class="text-white">Deutsch:</strong> Muttersprache</span>
-          <span><strong class="text-white">Chinesisch:</strong> Muttersprache</span>
-          <span><strong class="text-white">Englisch:</strong> Verhandlungssicher (C1)</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-sm text-slate-300">
+          <div class="language-item flex flex-col"><strong class="text-white">Deutsch:</strong><span>Muttersprache</span></div>
+          <div class="language-item flex flex-col"><strong class="text-white">Chinesisch:</strong><span>Muttersprache</span></div>
+          <div class="language-item flex flex-col"><strong class="text-white">Englisch:</strong><span>Verhandlungssicher (C1)</span></div>
         </div>
       </section>
 
@@ -699,7 +565,7 @@
         ui: {
           cardMode: '<i class="fa-solid fa-id-card mr-1.5"></i> Pokémon Card',
           atsMode: '<i class="fa-solid fa-file-lines mr-1.5"></i> ATS',
-          print: '<i class="fa-solid fa-print"></i> PDF / Drucken',
+          downloadPDF: '<i class="fa-solid fa-file-pdf"></i> Lebenslauf als PDF herunterladen',
           copy: '<i class="fa-solid fa-copy"></i> Text kopieren',
           search: 'Skill oder Tool suchen (z.B. Camunda, OutSystems, Python)...',
           stats: 'Quick Stats:',
@@ -727,7 +593,7 @@
         ui: {
           cardMode: '<i class="fa-solid fa-id-card mr-1.5"></i> Pokémon Card',
           atsMode: '<i class="fa-solid fa-file-lines mr-1.5"></i> ATS',
-          print: '<i class="fa-solid fa-print"></i> Print / PDF',
+          downloadPDF: '<i class="fa-solid fa-file-pdf"></i> Download resume as PDF',
           copy: '<i class="fa-solid fa-copy"></i> Copy text',
           search: 'Search skill or tool (e.g. Camunda, OutSystems, Python)...',
           stats: 'Quick stats:',
@@ -755,75 +621,73 @@
 
     const englishContent = {
       profile: 'Senior Product Owner & Technical Project Manager (6+ years XP) for complex B2B platforms and migrations. Combines E2E delivery, BPMN, and data, low-code & AI automation (SQL, Python, Power Automate, Copilot Studio) – bridging Business, Dev & Low-Code teams with Servant Leadership for international teams in change.',
-      summary: 'Senior Product Owner & Technical Project Manager with over 6 years of experience leading, scaling, and migrating complex B2B platforms in regulated markets. Building on a B.Sc. in Business Mathematics (TU Berlin), I combine product discovery, process optimization (BPMN), and data- and AI-driven automation (SQL, Python, Power Automate, Copilot Studio) with pragmatic AI prototyping. Acting as an analytical bridge between Business, Engineering, and Low-Code/Automation teams, I stand for clear stakeholder alignment and Servant Leadership – especially when stabilizing international teams through change.',
+      summary: 'Senior Product Owner & Technical Project Manager with more than 6 years of experience developing, migrating, and consolidating complex enterprise and B2B platforms. Strong analytical and technical foundation in business mathematics, process modeling, data analysis, and automation. Experienced in providing functional leadership to international teams, stabilizing critical projects, and leading transformation initiatives. Bridges business requirements with technical solutions to enable clear product ownership, informed decisions, and reliable delivery.',
       roles: [
         [
           'Senior Scrum Product Owner – Business Management Platform',
           'Zertificon Solutions GmbH • Berlin, Germany',
           [
-            'Led end-to-end delivery of business-critical B2B tools, including the design and delivery of REST APIs and data harmonization (SugarCRM) in multi-tenant environments.',
-            'Reactivated blocked core processes through 10+ stakeholder workshops and rapid prototyping, enabling fast alignment and validation with users.',
-            'Delivered a critical DARZ renewal process within one month by clarifying responsibilities and establishing end-to-end testing.',
-            'Led the Telekom API integration and refined domain validation processes through UX prototypes.',
-            'AI-Assisted Prototyping & Acceptance Criteria: Built and iteratively refined interactive prototypes in Figma Make directly with stakeholders; the underlying prompts served as precise, pre-validated acceptance criteria for engineering, measurably shortening alignment cycles.',
-            'Conflict Resolution & Continuous Improvement: Proactively resolved cross-team and interface conflicts through open dialogue with management and peers, established transparent communication channels, and initiated post-project retrospectives for continuous improvement.'
+            "<strong>Project recovery &amp; DARZ renewal:</strong> Restarted stalled B2B core processes (10+ stakeholder workshops); delivered critical DARZ renewal within one month.",
+            "<strong>End-to-end platform delivery:</strong> Owned business-critical B2B tools, REST APIs, and SugarCRM data harmonization across multi-tenant environments.",
+            "<strong>API integration &amp; AI prototyping:</strong> Led the Telekom API integration and shortened alignment cycles through rapid prototyping with Figma Make.",
+            "<strong>Stakeholder &amp; conflict management:</strong> Resolved team and interface conflicts with management and business stakeholders; established project retrospectives."
           ]
         ],
         [
           'Scrum Product Owner – Enterprise Platforms & Automation',
           'BASF Services Europe GmbH • Berlin, Germany',
           [
-            'System Consolidation, BPMN & Hands-on Delivery: Consolidated the enterprise system landscape from 80 to 10+ systems (Intrexx & OutSystems, Camunda BPMN) based on user pain-point analysis, clear user stories, and MVP criteria; stepped in to implement Intrexx UI adjustments directly during a frontend capacity bottleneck to keep the migration on track.',
-            'Enterprise Interfaces & Data Validation (SAP PI/PO & SQL): Collaborated with the Data Integration Layer team to specify privacy-compliant SAP PI/PO interface extensions for the IFAS database exchange (pull-only architecture), and conducted targeted SQL legacy data analyses (with GitHub Copilot) alongside app owners ahead of system retirements.',
-            'OutSystems Transition & Handover (from 04/2024): Completed OutSystems PO training after a corporate cost-saving shift, navigated the move from team-managed Intrexx to centrally governed OutSystems (permissions/governance), co-delivered central projects with an OutSystems team in Kuala Lumpur, and documented all know-how in Azure DevOps—completing a proactive handover checklist with management sign-off and live transition calls.',
-            'Workflow Automation & AI Prototyping: Implemented a production email-to-ticket automation pipeline with Power Automate (fewer manual errors, faster support) and built/internally validated a 1st-level support chatbot PoC with Microsoft Copilot Studio.',
-            'Audit-Ready Backlog & Tool Migration: Maintained audit-ready documentation and agile backlog management across Jira, Confluence, and Azure DevOps, including supporting the Jira-to-Azure-DevOps migration and team enablement.',
-            'Agile Transformation & Global Collaboration: Supported Scrum’s reintroduction in an international team (~12 people, 10 nationalities, incl. Kuala Lumpur) and maintained continuous global stakeholder alignment (incl. Kuala Lumpur & Montevideo).',
-            'Interim Leadership, Team Shielding & Mentoring (06/2023 – 06/2024): Assumed one year of functional leadership (Servant Leadership) during a functional manager vacancy after a reorg and 5 departures; shielded developers from unstructured direct escalations, proactively managed tight deadlines and bug clarifications, facilitated retrospectives, supported recruiting, and coached developers and new PO colleagues.'
+            "<strong>Functional leadership &amp; team stabilization (06/2023–06/2024):</strong> Proactively took on functional leadership responsibilities (Servant Leadership) during a management vacancy and reorganization, stabilized the team despite five departures, and supported recruiting and coaching.",
+            "<strong>System consolidation:</strong> Consolidated the enterprise landscape from 80 to 10+ systems; steered product scope, MVPs, and business processes (Intrexx, OutSystems, Camunda BPMN 2.0).",
+            "<strong>Platform transformation (Intrexx → OutSystems):</strong> Functionally steered the group-wide platform transition as part of a cost-saving initiative; coordinated governance, permission concepts, and international project delivery with the team in Kuala Lumpur.",
+            "<strong>International delivery:</strong> Supported Scrum reintroduction in a team averaging 12 people across 10 nationalities and aligned global stakeholders (incl. Kuala Lumpur and Montevideo).",
+            "<strong>Interfaces, data &amp; BI:</strong> Specified privacy-compliant SAP PI/PO extensions (IFAS), supported migration readiness with SQL analysis, and built a Power BI dashboard for stakeholder transparency.",
+            "<strong>Automation &amp; governance:</strong> Delivered a production Power Automate pipeline (email-to-ticket), validated a Copilot Studio chatbot PoC, and managed audit-ready backlogs, knowledge base and handover in Jira, Confluence and Azure DevOps."
           ]
         ],
         [
           'Product Manager Data Science',
           '.companion Strategieberatung GmbH • Berlin, Germany',
           [
-            'Translated business requirements into data models and features, clarifying scope and feasibility with the Data Science team.',
-            'Analyzed stakeholder pain points and validated analytical features through timeboxing.',
-            'Introduced Scrum in the Data Science team, configured Jira and Confluence, and established transparent ways of working by building and facilitating all Scrum events.'
+            '<strong>Requirements analysis:</strong> Translated business needs into data models and features with the Data Science team; clarified scope and feasibility.',
+            '<strong>Feature validation &amp; BI:</strong> Analyzed stakeholder needs, validated analytical features through timeboxing, and independently built a Power BI dashboard for KPI reporting.',
+            '<strong>Scrum rollout:</strong> Introduced Scrum, configured Jira and Confluence, and facilitated all Scrum events to establish transparent team practices.'
           ]
         ],
         [
-          'Scrum Product Owner (Platform)',
+          'Scrum Product Owner – Customer Portal & Web Platform',
           'Dominion Inc. • Berlin, Germany',
           [
-            'Drove internal and external stakeholder alignment during product discovery to clarify and prioritize product requirements.',
-            'Managed the product backlog and sprint planning with Atlassian Jira.'
+            '<strong>Customer portal:</strong> Led development with an Angular Reactive frontend, database, and Kubernetes backend; managed the product backlog and sprint planning in Atlassian Jira.',
+            '<strong>Product Discovery:</strong> Aligned internal and external stakeholders to clarify and prioritize product requirements.',
+            '<strong>Website:</strong> Independently built and operated the multilingual WordPress company site, including its localization plugin, domain, and email administration.'
           ]
         ],
         [
-          'Data Manager',
+          'Data Manager - LessorFinder',
           'Zeppelin Lab GmbH • Berlin, Germany',
           [
-            'Managed data and automated database processes using Python ETL scripts.',
-            'Performed data analysis and quality control using Metabase and Kanban.'
+            '<strong>Data automation:</strong> Managed data and automated database processes with Python ETL scripts.',
+            '<strong>Data quality:</strong> Analyzed and quality-checked data using Metabase and Kanban.'
           ]
         ]
       ],
       skills: [
-        '<strong class="text-white">Product, Agile &amp; Delivery:</strong> Scrum, Kanban, agile project management, servant leadership, mentoring &amp; onboarding, retrospective facilitation, product discovery, requirements management, user story mapping, MVP scoping, roadmap prioritization, stakeholder alignment',
-        '<strong class="text-white">Data &amp; Analytics:</strong> Business mathematics (statistics &amp; modeling), SQL (data validation &amp; reporting), Python (ETL scripts), Metabase, Power BI, Tableau, data quality, relational data structures, single source of truth',
-        '<strong class="text-white">Platforms &amp; Integrations:</strong> BPMN (Camunda), workflow orchestration, API integrations (REST), SAP integrations (SAP PI/PO), multi-tenant systems, data migrations, system consolidation',
-        '<strong class="text-white">AI &amp; Automation:</strong> Low-Code / No-Code (OutSystems, Intrexx), Power Automate, Copilot Studio, GitHub Copilot, prompt engineering, AI-assisted prototyping (vibe coding, Figma Make)',
-        '<strong class="text-white">Tools &amp; Delivery:</strong> Jira, Confluence, Azure DevOps, Figma, Metabase'
+        '<strong class="text-white">Product &amp; Agile:</strong> Scrum, Kanban, Product Discovery, requirements management, user story mapping, MVP scoping, roadmap prioritization, stakeholder management, agile project management, servant leadership, mentoring, onboarding, retrospectives',
+        '<strong class="text-white">Data &amp; Analytics:</strong> Business Mathematics, statistics &amp; modeling, SQL (validation, reporting), Python (ETL), Metabase, Power BI, Tableau, data quality, relational data structures, Single Source of Truth',
+        '<strong class="text-white">Platforms &amp; Interfaces:</strong> BPMN 2.0 (Camunda), workflow orchestration, REST API, SAP PI/PO, multi-tenant systems, data migration, system consolidation',
+        '<strong class="text-white">AI &amp; Automation:</strong> Low-code (OutSystems, Intrexx), Power Automate, Copilot Studio, GitHub Copilot, prompt engineering, AI prototyping (Figma Make)',
+        '<strong class="text-white">Tools:</strong> Jira, Confluence, Azure DevOps, Figma'
       ],
       education: [
-        '<strong class="text-white">Professional Scrum Master II (PSM II)</strong>',
-        '<strong class="text-white">PSM &amp; PSPO Advanced Training (2026):</strong> KnOot Academy (BANI, Zombie Scrum Survival, agile maturity, scaled agile, customer journey, conflict management)',
-        '<strong class="text-white">B.Sc. in Business Mathematics (2016):</strong> Technical University of Berlin'
+        '<strong class="text-white">Professional Scrum Master II (PSM II)</strong> – Scrum.org (2026)',
+        '<strong class="text-white">PSM &amp; PSPO Advanced Training (2026)</strong> – KnOot Academy (BANI, Zombie Scrum Survival, agile maturity, scaled agile, customer journey, conflict management)',
+        '<strong class="text-white">B.Sc. in Business Mathematics (2016)</strong> – Technical University of Berlin'
       ],
       languages: [
-        '<strong class="text-white">German:</strong> Native',
-        '<strong class="text-white">Chinese:</strong> Native',
-        '<strong class="text-white">English:</strong> Professional working proficiency (C1)'
+        '<strong class="text-white">German:</strong> <span>Native</span>',
+        '<strong class="text-white">Chinese:</strong> <span>Native</span>',
+        '<strong class="text-white">English:</strong> <span>Professional working proficiency (C1)</span>'
       ]
     };
 
@@ -833,27 +697,27 @@
         location: '📍 Standort: Berlin',
         education: '🎓 B.Sc. TU Berlin',
         abilities: [
-          ['Servant Leadership & Delivery Unblock', 'Stabilisiert internationale Teams im Wandel (1 Jahr Interims-Führung, Recruiting & Mentoring), schirmt Dev-Teams vor Direkt-Eskalationen ab, löst Konflikte transparent und macht blockierte Projekte wieder lieferfähig.'],
-          ['Low-Code, BPMN & AI Prototyping', 'Verbindet BPMN-Prozessdesign (Camunda), Enterprise-Low-Code (Power Automate, Intrexx/OutSystems) und datenschutzkonforme Schnittstellen (SAP PI/PO, REST) mit iterativem Figma-Make-Prototyping – inklusive direkt validierter Akzeptanzkriterien.']
+          ['Leadership & Delivery Recovery', 'Stabilisiert internationale Teams im Wandel, löst Konflikte konstruktiv und macht blockierte Projekte wieder lieferfähig.'],
+          ['Business & Technology Fusion', 'Verbindet Prozessdesign, Systemintegration, Automatisierung und KI-gestütztes Prototyping, um komplexe Geschäftsanforderungen in validierte Lösungen zu überführen.']
         ],
         moves: [
           [
             'Multi-Tenant & E2E-Zertifikatsfreischaltung',
             '<strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)',
             [
-              'Multi-Tenant-Unblock via 10+ Workshops, SugarCRM-Harmonisierung & DARZ-Renewal binnen 30 Tagen.',
-              'Telekom-API konzipiert; Figma-Make-Prototypen iteriert & Prompts direkt als Akzeptanzkriterien validiert.',
-              'Team- & Schnittstellenkonflikte transparent gelöst sowie Projekt-Retrospektiven zur Verbesserung initiiert.'
+              'Blockierte Multi-Tenant-Prozesse via 10+ Workshops reaktiviert &amp; DARZ-Renewal innerhalb eines Monats ausgeliefert.',
+              'Telekom-API &amp; SugarCRM-Harmonisierung gesteuert; Abstimmung via Figma Make beschleunigt.',
+              'Team- &amp; Schnittstellenkonflikte gelöst sowie Projekt-Retrospektiven etabliert.'
             ]
           ],
           [
             'Systemkonsolidierung (80 ➔ 10+)',
             '<strong>BASF Services Europe GmbH</strong> (11/2021 – 08/2025)',
             [
-              'Migration & Tech: 80 auf 10+ Systeme konsolidiert (Intrexx/Camunda BPMN, SAP PI/PO für IFAS); punktuelle SQL-Analysen mit App-Ownern & Hands-on-UI-Support in Intrexx.',
-              'OutSystems & Handover (ab 04/2024): Training absolviert, zentrale Governance geklärt, Projekte mit Kuala Lumpur umgesetzt & Know-how/Offboarding in Azure DevOps dokumentiert.',
-              'Automation & KI: Produktive Power-Automate-Pipeline (E-Mail-zu-Ticket) & Copilot-Studio-Chatbot (PoC) validiert.',
-              'Servant Leadership (06/2023–06/2024): 1 Jahr Interims-Führung (10 Nationen, Reorg & 5 Abgänge), Dev-Team-Schutz, Retrospektiven, Recruiting & Mentoring.'
+              'Systemkonsolidierung: 80 auf 10+ Systeme reduziert (Intrexx, OutSystems, Camunda BPMN) &amp; SAP-PI/PO-Schnittstellen gesteuert.',
+              'Plattformtransformation &amp; Global Delivery: OutSystems-Wechsel fachlich gesteuert; internationale Umsetzung mit dem Team in Kuala Lumpur (Ø 12 Teammitglieder, 10 Nationalitäten).',
+              'Automation &amp; KI: Produktive Power-Automate-Pipeline &amp; Copilot-Studio-Chatbot (PoC) umgesetzt; SQL-Migrationsanalysen.',
+              'Servant Leadership (06/2023–06/2024): Eigeninitiativ fachliche Führungsaufgaben während Reorg übernommen; Team trotz 5 Abgängen stabilisiert, Recruiting &amp; Mentoring.'
             ]
           ],
           [
@@ -861,7 +725,7 @@
             '<strong>Zeppelin Lab • Dominion • .companion</strong> (2018 – 2021)',
             [
               'Data Pipelines (Zeppelin Lab): Python-ETL-Automatisierung und Metabase-Dashboards zur Datenqualitätskontrolle aufgebaut.',
-              'Product Discovery (Dominion): Internes & externes Stakeholder-Alignment sowie agiles Backlog-Management in Jira gesteuert.',
+              'Product Discovery & Plattform (Dominion): Kundenportal (Angular, Kubernetes) sowie Backlog & Sprints in Jira gesteuert; mehrsprachige WordPress-Firmenwebsite inkl. Domain- & E-Mail-Setup aufgebaut.',
               'Scrum-Einführung (.companion): Scrum, Jira & Confluence im Data-Science-Team etabliert; Business-Anforderungen in Daten-Features übersetzt.'
             ]
           ]
@@ -880,27 +744,27 @@
         location: '📍 Location: Berlin',
         education: '🎓 B.Sc. TU Berlin',
         abilities: [
-          ['Servant Leadership & Delivery Unblock', 'Stabilizes international teams through change (1 year interim leadership, recruiting & mentoring), shields dev teams from direct escalations, resolves conflicts transparently, and unblocks stalled projects.'],
-          ['Low-Code, BPMN & AI Prototyping', 'Combines BPMN process design (Camunda), enterprise low-code (Power Automate, Intrexx/OutSystems), and privacy-compliant interfaces (SAP PI/PO, REST) with iterative Figma Make prototyping—turning prompts directly into validated acceptance criteria.']
+          ['Leadership & Delivery Recovery', 'Stabilizes international teams through change, resolves conflicts constructively, and restores delivery in stalled projects.'],
+          ['Business & Technology Fusion', 'Combines process design, system integration, automation, and AI-assisted prototyping to translate complex business requirements into validated solutions.']
         ],
         moves: [
           [
             'Multi-Tenant & E2E Certificate Unblock',
             '<strong>Zertificon Solutions GmbH</strong> (09/2025 – 02/2026)',
             [
-              'Multi-tenant unblock via 10+ workshops, SugarCRM harmonization & DARZ renewal live within 30 days.',
-              'Designed Telekom API; iterated Figma Make prototypes & used prompts directly as validated acceptance criteria.',
-              'Resolved cross-team conflicts transparently and initiated post-project retrospectives for continuous improvement.'
+              'Unblocked multi-tenant core processes via 10+ workshops &amp; delivered DARZ renewal within one month.',
+              'Led Telekom API &amp; SugarCRM harmonization; accelerated alignment with Figma Make.',
+              'Resolved team &amp; interface conflicts and established project retrospectives.'
             ]
           ],
           [
             'System Consolidation (80 ➔ 10+)',
             '<strong>BASF Services Europe GmbH</strong> (11/2021 – 08/2025)',
             [
-              'Migration & Tech: Consolidated 80 to 10+ systems (Intrexx/Camunda BPMN, SAP PI/PO for IFAS); targeted SQL analyses with app owners & hands-on Intrexx UI support.',
-              'OutSystems & Handover (from 04/2024): Completed training, navigated central governance, co-delivered projects with Kuala Lumpur & documented know-how/offboarding in Azure DevOps.',
-              'Automation & AI: Built a production Power Automate email-to-ticket pipeline & internally validated a Copilot Studio chatbot PoC.',
-              'Servant Leadership (06/2023–06/2024): 1 year interim leadership (10 nationalities, reorg & 5 departures), dev-team shielding, retrospectives, recruiting & mentoring.'
+              'System Consolidation: Reduced 80 to 10+ systems (Intrexx, OutSystems, Camunda BPMN) &amp; led SAP PI/PO interfaces.',
+              'Platform Transformation &amp; Global Delivery: Led the OutSystems transition from a functional perspective; coordinated international delivery with the Kuala Lumpur team (avg. 12 team members, 10 nationalities).',
+              'Automation &amp; AI: Built production Power Automate pipeline &amp; Copilot Studio chatbot PoC; SQL migration analyses.',
+              'Servant Leadership (06/2023–06/2024): Proactively took on functional leadership responsibilities during reorganization; stabilized team despite 5 departures, recruiting &amp; mentoring.'
             ]
           ],
           [
@@ -908,7 +772,7 @@
             '<strong>Zeppelin Lab • Dominion • .companion</strong> (2018 – 2021)',
             [
               'Data Pipelines (Zeppelin Lab): Built Python ETL automations and Metabase dashboards for data quality control.',
-              'Product Discovery (Dominion): Led internal & external stakeholder alignment and agile backlog management in Jira.',
+              'Product Discovery & Platform (Dominion): Steered customer portal (Angular, Kubernetes), backlog & sprints in Jira; built the multilingual WordPress company website incl. domain & email setup.',
               'Scrum Rollout (.companion): Introduced Scrum, Jira & Confluence in the Data Science team; translated business needs into data features.'
             ]
           ]
@@ -926,15 +790,15 @@
 
     const germanContent = {
       profile: document.getElementById('trainer-profile-text').textContent.trim(),
-      summary: document.querySelector('#ats-view section p').textContent.trim(),
+      summary: document.querySelector('#ats-view section p').innerHTML.trim(),
       roles: Array.from(document.querySelectorAll('#ats-view article')).map((article) => ({
         title: article.querySelector('h3').textContent,
         company: article.querySelector('p').textContent,
-        bullets: Array.from(article.querySelectorAll('li'), (item) => item.textContent)
+        bullets: Array.from(article.querySelectorAll('li'), (item) => item.innerHTML)
       })),
       skills: Array.from(document.querySelectorAll('#ats-view .grid > section:first-child > div > div'), (item) => item.innerHTML),
       education: Array.from(document.querySelectorAll('#ats-view .grid > section:last-child li'), (item) => item.innerHTML),
-      languages: Array.from(document.querySelectorAll('#ats-view > section:last-child span'), (item) => item.innerHTML)
+      languages: Array.from(document.querySelectorAll('#ats-view > section:last-child .language-item'), (item) => item.innerHTML)
     };
 
     function renderBulletList(ulElement, bullets) {
@@ -942,7 +806,7 @@
       ulElement.innerHTML = '';
       bullets.forEach((text) => {
         const li = document.createElement('li');
-        li.textContent = text;
+        li.innerHTML = text;
         ulElement.appendChild(li);
       });
     }
@@ -958,7 +822,7 @@
       document.getElementById('btn-en').setAttribute('aria-pressed', String(isEnglish));
       document.getElementById('btn-card-mode').innerHTML = content.ui.cardMode;
       document.getElementById('btn-ats-mode').innerHTML = content.ui.atsMode;
-      document.querySelector('button[onclick="printCV()"]').innerHTML = content.ui.print;
+      document.getElementById('download-ats-pdf').innerHTML = content.ui.downloadPDF;
       document.querySelector('button[onclick="copyATSText(this)"]').innerHTML = content.ui.copy;
       document.getElementById('skill-search').placeholder = content.ui.search;
       document.getElementById('quick-stats-label').textContent = content.ui.stats;
@@ -1001,7 +865,7 @@
       Object.values(content.ats).forEach((heading, index) => { atsHeadings[index].textContent = heading; });
       if (isEnglish) {
         document.getElementById('trainer-profile-text').textContent = englishContent.profile;
-        document.querySelector('#ats-view section p').textContent = englishContent.summary;
+        document.querySelector('#ats-view section p').innerHTML = englishContent.summary;
         document.querySelectorAll('#ats-view article').forEach((article, index) => {
           const role = englishContent.roles[index];
           article.querySelector('h3').textContent = role[0];
@@ -1010,10 +874,10 @@
         });
         document.querySelectorAll('#ats-view .grid > section:first-child > div > div').forEach((item, index) => { item.innerHTML = englishContent.skills[index]; });
         document.querySelectorAll('#ats-view .grid > section:last-child li').forEach((item, index) => { item.innerHTML = englishContent.education[index]; });
-        document.querySelectorAll('#ats-view > section:last-child span').forEach((item, index) => { item.innerHTML = englishContent.languages[index]; });
+        document.querySelectorAll('#ats-view > section:last-child .language-item').forEach((item, index) => { item.innerHTML = englishContent.languages[index]; });
       } else {
         document.getElementById('trainer-profile-text').textContent = germanContent.profile;
-        document.querySelector('#ats-view section p').textContent = germanContent.summary;
+        document.querySelector('#ats-view section p').innerHTML = germanContent.summary;
         document.querySelectorAll('#ats-view article').forEach((article, index) => {
           const role = germanContent.roles[index];
           article.querySelector('h3').textContent = role.title;
@@ -1022,7 +886,7 @@
         });
         document.querySelectorAll('#ats-view .grid > section:first-child > div > div').forEach((item, index) => { item.innerHTML = germanContent.skills[index]; });
         document.querySelectorAll('#ats-view .grid > section:last-child li').forEach((item, index) => { item.innerHTML = germanContent.education[index]; });
-        document.querySelectorAll('#ats-view > section:last-child span').forEach((item, index) => { item.innerHTML = germanContent.languages[index]; });
+        document.querySelectorAll('#ats-view > section:last-child .language-item').forEach((item, index) => { item.innerHTML = germanContent.languages[index]; });
       }
       try {
         localStorage.setItem('resume-language', language);
@@ -1070,154 +934,422 @@
       }
     }
 
-    function printCV() {
-      const cardView = document.getElementById('card-view');
-      if (!cardView.classList.contains('hidden')) {
-        try {
-          const card = document.getElementById('tilted-card').cloneNode(true);
-          card.removeAttribute('id');
-          card.style.transform = 'none';
-          card.style.boxShadow = 'none';
-          card.querySelectorAll('.holo-overlay').forEach((element) => element.remove());
-
-          const printWin = window.open('', '_blank');
-          if (printWin) {
-            printWin.document.write(`
-              <!DOCTYPE html>
-              <html lang="${document.documentElement.lang || 'de'}">
-              <head>
-                <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>${document.documentElement.lang === 'en' ? 'Pokémon Card - Xiaoman Zhang' : 'Pokémon Karte - Xiaoman Zhang'}</title>
-                <script src="https://cdn.tailwindcss.com"><\/script>
-                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-                <style>
-                  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600;700&display=swap');
-                  html, body { margin: 0; padding: 0; background: #fff; }
-                  body { font-family: 'Inter', sans-serif; }
-                  .font-orbitron { font-family: 'Orbitron', sans-serif; }
-                  .card-container { width: 170mm; margin: 0 auto; }
-                  .pokemon-card {
-                    box-sizing: border-box;
-                    position: relative;
-                    width: 170mm;
-                    min-height: 238mm;
-                    border: 12px solid #fef08a;
-                    border-radius: 24px;
-                    padding: 20px;
-                    overflow: hidden;
-                    background: linear-gradient(135deg, #ffe066 0%, #f59e0b 35%, #d97706 100%);
-                    color: #0f172a;
-                    transform: none !important;
-                    box-shadow: none !important;
-                    -webkit-print-color-adjust: exact;
-                    print-color-adjust: exact;
-                  }
-                  .holo-overlay { display: none !important; }
-                  @media print {
-                    @page { margin: 8mm; size: A4 portrait; }
-                    body { width: 100%; }
-                    .pokemon-card { break-inside: avoid; page-break-inside: avoid; }
-                  }
-                </style>
-              </head>
-              <body>
-                <div class="card-container">${card.outerHTML}</div>
-                <script>
-                  window.onload = function() {
-                    setTimeout(function() { window.print(); }, 400);
-                  };
-                <\/script>
-              </body>
-              </html>
-            `);
-            printWin.document.close();
-            showToast(document.documentElement.lang === 'en' ? 'Card print view opened!' : 'Druckansicht für die Karte geöffnet!');
-            return;
-          }
-        } catch (e) {
-          console.warn("Pop-up Druckfenster blockiert, nutze direkten window.print Fallback.", e);
-        }
-
-        document.body.classList.add('print-card-mode');
-        showToast(document.documentElement.lang === 'en'
-          ? 'Card mode active! Use Ctrl + P (Cmd + P) to save as PDF.'
-          : 'Kartenmodus aktiv! Nutze Strg + P (Cmd + P) zum Speichern als PDF.');
-        setTimeout(() => {
-          try {
-            window.print();
-          } catch (err) {
-            console.error("Druckfehler:", err);
-          } finally {
-            document.body.classList.remove('print-card-mode');
-          }
-        }, 300);
+    function downloadATSAsPDF() {
+      const jsPDF = window.jspdf && window.jspdf.jsPDF;
+      const isEnglish = document.documentElement.lang === 'en';
+      if (!jsPDF) {
+        console.error('Unable to download ATS PDF: jsPDF did not load.');
+        showToast(isEnglish ? 'PDF generation is unavailable. Please reload and try again.' : 'PDF-Erstellung nicht verfügbar. Bitte neu laden und erneut versuchen.');
         return;
       }
 
-      switchMode('ats');
-
       try {
-        const atsView = document.getElementById('ats-view').cloneNode(true);
-        atsView.querySelector('#ats-email-address').classList.remove('hidden');
-        atsView.querySelector('#ats-email-toggle').remove();
-        const atsContent = atsView.innerHTML;
-        const printWin = window.open('', '_blank');
-        if (printWin) {
-          printWin.document.write(`
-            <!DOCTYPE html>
-            <html lang="${document.documentElement.lang || 'de'}">
-            <head>
-              <meta charset="UTF-8">
-              <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <title>Lebenslauf - Xiaoman Zhang</title>
-              <script src="https://cdn.tailwindcss.com"><\/script>
-              <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-              <style>
-                @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-                body { font-family: 'Inter', sans-serif; background-color: #0f172a !important; color: #f8fafc !important; }
-                * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-                article.keyword-item { page-break-inside: avoid !important; break-inside: avoid !important; margin-bottom: 1.2rem !important; }
-                @media print {
-                  @page { margin: 10mm; size: A4 portrait; }
-                  body { background-color: #0f172a !important; color: #f8fafc !important; }
-                  .no-print { display: none !important; }
-                  .email-toggle { display: none !important; }
-                  .email-address,
-                  .email-address.hidden { display: inline !important; visibility: visible !important; height: auto !important; }
-                }
-              </style>
-            </head>
-            <body class="bg-slate-950 text-slate-100 p-6 md:p-10 antialiased">
-              <div class="max-w-4xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-10 shadow-2xl">
-                ${atsContent}
-              </div>
-              <script>
-                window.onload = function() {
-                  setTimeout(function() {
-                    window.print();
-                  }, 400);
-                };
-              <\/script>
-            </body>
-            </html>
-          `);
-          printWin.document.close();
-          showToast("Druckansicht im neuen Tab geöffnet!");
-          return;
-        }
-      } catch (e) {
-        console.warn("Pop-up Druckfenster blockiert, nutze direkten window.print Fallback.", e);
-      }
+        const render = (scale) => {
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [210, 297] });
+        const atsView = document.getElementById('ats-view');
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const margin = 15;
+        const contentWidth = pageWidth - margin * 2;
+        const footerY = pageHeight - margin;
+        const bottom = footerY - 5;
+        const lineHeightFactor = 1.22;
+        pdf.setLineHeightFactor(lineHeightFactor);
+        const name = atsView.querySelector('h1').textContent;
+        let y = margin;
 
-      showToast("ATS-Modus aktiv! Nutze Strg + P (Cmd + P) zum Speichern als PDF.");
-      setTimeout(() => {
-        try {
-          window.print();
-        } catch (err) {
-          console.error("Druckfehler:", err);
+        const drawPageBackground = () => {
+          pdf.setFillColor(255, 255, 255);
+          pdf.rect(0, 0, pageWidth, pageHeight, 'F');
+        };
+        drawPageBackground();
+
+        const normalizeInlineText = (value) => value
+          .replace(/\u00a0/g, ' ')
+          .replace(/innerhalb eines Monats/gi, 'in rund einem Monat')
+          .replace(/within one month/gi, 'in approximately one month')
+          .replace(/↔/g, '<->')
+          .replace(/[➔→]/g, '->')
+          .replace(/•/g, '|')
+          .replace(/[–—]/g, '-')
+          .replace(/Ø/g, 'average')
+          .replace(/\s+/g, ' ');
+        const cleanText = (value) => normalizeInlineText(value).trim();
+
+        const ensureSpace = (height) => {
+          if (y + height > bottom) {
+            pdf.addPage();
+            drawPageBackground();
+            y = margin;
+          }
+        };
+
+        const addText = (value, options = {}) => {
+          const fontSize = options.fontSize || 10 * scale;
+          const indent = options.indent || (options.bullet ? 4 : 0);
+          const lineHeight = fontSize * 0.3528 * lineHeightFactor;
+          pdf.setFont('helvetica', options.bold ? 'bold' : 'normal');
+          pdf.setFontSize(fontSize);
+          const lines = pdf.splitTextToSize(cleanText(value), contentWidth - indent);
+          ensureSpace(lines.length * lineHeight);
+          const color = options.color || [35, 48, 63];
+          pdf.setTextColor(color[0], color[1], color[2]);
+          if (options.bullet) {
+            pdf.setFillColor(49, 87, 121);
+            pdf.circle(margin + 1.2, y - 1.1, 0.55, 'F');
+          }
+          pdf.text(lines, margin + indent, y);
+          y += lines.length * lineHeight + (options.after || 0);
+        };
+
+        const getRichTextLines = (element, fontSize, maxWidth, forceBold = false) => {
+          const tokens = [];
+          let previousRunHadTrailingSpace = false;
+          Array.from(element.childNodes).forEach((node) => {
+            const bold = forceBold || (node.nodeType === 1 && ['STRONG', 'B'].includes(node.tagName));
+            const text = normalizeInlineText(node.textContent || '');
+            const words = Array.from(text.matchAll(/\S+/g));
+            words.forEach((match, index) => {
+              const startsAfterSpace = index > 0
+                ? match.index > words[index - 1].index + words[index - 1][0].length
+                : match.index > 0 || previousRunHadTrailingSpace;
+              tokens.push({ text: match[0], bold, spaceBefore: tokens.length > 0 && startsAfterSpace });
+            });
+            previousRunHadTrailingSpace = /\s$/.test(text);
+          });
+
+          const lines = [[]];
+          let lineWidth = 0;
+          tokens.forEach((token) => {
+            pdf.setFont('helvetica', token.bold ? 'bold' : 'normal');
+            pdf.setFontSize(fontSize);
+            const wordWidth = pdf.getTextWidth(token.text);
+            const currentLine = lines[lines.length - 1];
+            let spaceWidth = currentLine.length && token.spaceBefore ? pdf.getTextWidth(' ') : 0;
+            if (currentLine.length && lineWidth + spaceWidth + wordWidth > maxWidth) {
+              lines.push([]);
+              lineWidth = 0;
+              spaceWidth = 0;
+            }
+            const nextLine = lines[lines.length - 1];
+            const separator = nextLine.length && token.spaceBefore ? ' ' : '';
+            const lastRun = nextLine[nextLine.length - 1];
+            if (lastRun && lastRun.bold === token.bold) {
+              lastRun.text += separator + token.text;
+            } else {
+              nextLine.push({ text: separator + token.text, bold: token.bold });
+            }
+            lineWidth += spaceWidth + wordWidth;
+          });
+          return lines;
+        };
+
+        const addRichText = (element, options = {}) => {
+          const fontSize = options.fontSize || 10 * scale;
+          const indent = options.indent || (options.bullet ? 4 : 0);
+          const maxWidth = contentWidth - indent;
+          const lineHeight = fontSize * 0.3528 * lineHeightFactor;
+          const lines = getRichTextLines(element, fontSize, maxWidth, options.bold);
+
+          ensureSpace(lines.length * lineHeight);
+          const color = options.color || [35, 48, 63];
+          if (options.bullet) {
+            pdf.setFillColor(49, 87, 121);
+            pdf.circle(margin + 1.2, y - 1.1, 0.55, 'F');
+          }
+          lines.forEach((line, lineIndex) => {
+            let x = margin + indent;
+            line.forEach((run) => {
+              pdf.setFont('helvetica', run.bold ? 'bold' : 'normal');
+              pdf.setFontSize(fontSize);
+              pdf.setTextColor(color[0], color[1], color[2]);
+              pdf.text(run.text, x, y + lineIndex * lineHeight);
+              x += pdf.getTextWidth(run.text);
+            });
+          });
+          const height = lines.length * lineHeight + (options.after || 0);
+          y += height;
+          return height;
+        };
+
+        const addSectionHeading = (heading, followingHeight = 0) => {
+          ensureSpace(11 + followingHeight);
+          y += 3;
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(11.5 * scale);
+          pdf.setTextColor(49, 87, 121);
+          pdf.text(cleanText(heading), margin, y);
+          y += 2.5;
+          pdf.setDrawColor(184, 197, 209);
+          pdf.line(margin, y, pageWidth - margin, y);
+          pdf.setDrawColor(49, 87, 121);
+          pdf.line(margin, y, margin + 18, y);
+          y += 4;
+        };
+
+        const getColumnItemLayout = (label, details, width, fontSize, blockWrap) => {
+          const cleanLabel = cleanText(label);
+          const cleanDetails = cleanText(details);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(fontSize);
+          const labelWidth = pdf.getTextWidth(cleanLabel);
+          const labelGap = 0.9;
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(fontSize);
+          const detailLines = [];
+          let currentLine = '';
+          let availableWidth = width - labelWidth - labelGap;
+          cleanDetails.split(' ').forEach((word) => {
+            const candidate = currentLine ? `${currentLine} ${word}` : word;
+            if (currentLine && pdf.getTextWidth(candidate) > availableWidth) {
+              detailLines.push(currentLine);
+              currentLine = word;
+              availableWidth = blockWrap ? width : width - labelWidth - labelGap;
+            } else {
+              currentLine = candidate;
+            }
+          });
+          if (currentLine) detailLines.push(currentLine);
+          return { cleanLabel, labelWidth, labelGap, detailLines };
+        };
+
+        const drawColumnItem = (layout, x, top, options = {}) => {
+          const fontSize = options.fontSize || 10 * scale;
+          const lineHeight = fontSize * 0.3528 * lineHeightFactor;
+          const { cleanLabel, labelWidth, labelGap, detailLines } = layout;
+          const lineCount = Math.max(1, detailLines.length);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(fontSize);
+          pdf.setTextColor(23, 36, 51);
+          pdf.text(cleanLabel, x, top);
+          if (detailLines.length) {
+            pdf.setFont('helvetica', 'normal');
+            pdf.setTextColor(35, 48, 63);
+            pdf.text(detailLines[0], x + labelWidth + labelGap, top);
+            detailLines.slice(1).forEach((line, index) => {
+              const continuationX = options.blockWrap ? x : x + labelWidth;
+              pdf.text(line, continuationX, top + (index + 1) * lineHeight);
+            });
+          }
+          return top + lineCount * lineHeight + (options.after === undefined ? 1.5 : options.after);
+        };
+
+        const roleTitle = atsView.querySelector('[data-role-title]').textContent;
+        pdf.setProperties({ title: `${name} - ATS CV`, author: name, subject: 'ATS resume' });
+        addText(name, { fontSize: 22 * scale, bold: true, color: [23, 36, 51], after: 1 });
+        addText(roleTitle, { fontSize: 12 * scale, bold: true, color: [49, 87, 121], after: 2 });
+        const contactItems = [
+          document.getElementById('ats-location').textContent,
+          document.getElementById('ats-availability').textContent,
+          document.getElementById('ats-email-address').textContent
+        ];
+        const linkedinUrl = atsView.querySelector('a[href*="linkedin.com"]').href;
+        addText(contactItems.join('  |  '), { fontSize: 10 * scale, color: [67, 85, 104], after: 1 });
+        const linkedinPrefix = 'LinkedIn: ';
+        const linkedinFontSize = 10 * scale;
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(linkedinFontSize);
+        const linkedinWidth = pdf.getTextWidth(linkedinUrl);
+        ensureSpace(linkedinFontSize * 0.3528 * lineHeightFactor);
+        pdf.setTextColor(67, 85, 104);
+        pdf.text(linkedinPrefix, margin, y);
+        const linkedinX = margin + pdf.getTextWidth(linkedinPrefix);
+        pdf.setTextColor(49, 87, 121);
+        pdf.text(linkedinUrl, linkedinX, y);
+        pdf.link(linkedinX, y - 3, linkedinWidth, 4.5, { url: linkedinUrl });
+        y += linkedinFontSize * 0.3528 * lineHeightFactor + 4;
+        pdf.setDrawColor(184, 197, 209);
+        pdf.setLineWidth(0.7);
+        pdf.line(margin, y, pageWidth - margin, y);
+        pdf.setDrawColor(49, 87, 121);
+        pdf.line(margin, y, margin + 18, y);
+        pdf.setLineWidth(0.2);
+        y += 5;
+
+        const summarySection = atsView.querySelector(':scope > section');
+        const summaryParagraph = summarySection.querySelector('p');
+        const bodyFontSize = 10 * scale;
+        const bodyLineHeight = bodyFontSize * 0.3528 * lineHeightFactor;
+        const summaryHeight = getRichTextLines(summaryParagraph, bodyFontSize, contentWidth)
+          .length * bodyLineHeight + 3;
+        addSectionHeading(summarySection.querySelector('h2').textContent, summaryHeight);
+        addRichText(summaryParagraph, { fontSize: bodyFontSize, after: 3 });
+
+        const experienceSection = atsView.querySelectorAll(':scope > section')[1];
+        const articles = Array.from(experienceSection.querySelectorAll('article'));
+        const roleLayouts = articles.map((article) => {
+          const title = article.querySelector('h3').textContent;
+          const dates = article.querySelector('h3').parentElement.querySelector('span').textContent;
+          const company = article.querySelector('p').textContent;
+          const roleTitleFontSize = 11.5 * scale;
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(roleTitleFontSize);
+          const titleWidth = pdf.getTextWidth(cleanText(title));
+          const titleLineCount = pdf.splitTextToSize(cleanText(title), contentWidth).length;
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(10 * scale);
+          const datesWidth = pdf.getTextWidth(cleanText(dates));
+          const datePillWidth = datesWidth + 4;
+          const titleHeight = titleLineCount * roleTitleFontSize * 0.3528 * lineHeightFactor + 5.2;
+          const companyHeight = pdf.splitTextToSize(cleanText(company), contentWidth).length * bodyLineHeight + 1;
+          const bulletHeights = Array.from(article.querySelectorAll('li'), (item) => {
+            const lineCount = getRichTextLines(item, bodyFontSize, contentWidth - 4).length;
+            return lineCount * bodyLineHeight + 0.7;
+          });
+          const height = titleHeight + companyHeight + bulletHeights.reduce((total, item) => total + item, 0) + 4;
+          return {
+            title,
+            dates,
+            company,
+            titleWidth,
+            datePillWidth,
+            height,
+            minimumHeight: titleHeight + companyHeight + (bulletHeights[0] || 0)
+          };
+        });
+        addSectionHeading(experienceSection.querySelector('h2').textContent, roleLayouts[0].height);
+        articles.forEach((article, index) => {
+          const { title, dates, company, titleWidth, datePillWidth, height, minimumHeight } = roleLayouts[index];
+          ensureSpace(height <= bottom - margin ? height : minimumHeight);
+          const roleTitleFontSize = 11.5 * scale;
+          if (titleWidth + datePillWidth + 5 <= contentWidth) {
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(roleTitleFontSize);
+            pdf.setTextColor(23, 36, 51);
+            pdf.text(cleanText(title), margin, y);
+            const datePillX = pageWidth - margin - datePillWidth;
+            pdf.setFillColor(237, 242, 246);
+            pdf.setDrawColor(184, 197, 209);
+            pdf.roundedRect(datePillX, y - 4.1, datePillWidth, 6.2, 1, 1, 'FD');
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(10 * scale);
+            pdf.setTextColor(49, 87, 121);
+            pdf.text(cleanText(dates), datePillX + datePillWidth / 2, y, { align: 'center' });
+            y += 5.2;
+          } else {
+            addText(title, { fontSize: roleTitleFontSize, bold: true });
+            const datePillX = pageWidth - margin - datePillWidth;
+            pdf.setFillColor(237, 242, 246);
+            pdf.setDrawColor(184, 197, 209);
+            pdf.roundedRect(datePillX, y - 4.1, datePillWidth, 6.2, 1, 1, 'FD');
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(10 * scale);
+            pdf.setTextColor(49, 87, 121);
+            pdf.text(cleanText(dates), datePillX + datePillWidth / 2, y, { align: 'center' });
+            y += 5.2;
+          }
+          addText(company, { fontSize: bodyFontSize, color: [67, 85, 104], after: 1 });
+          article.querySelectorAll('li').forEach((item) => {
+            addRichText(item, { fontSize: bodyFontSize, bullet: true, after: 0.7 });
+          });
+          y += 4;
+        });
+
+        const skillsAndEducation = atsView.querySelector(':scope > div.grid');
+        const skillsSection = skillsAndEducation.querySelector(':scope > section:first-child');
+        const educationSection = skillsAndEducation.querySelector(':scope > section:last-child');
+        const skillsItems = Array.from(skillsSection.querySelectorAll(':scope > div > div'), (item) => {
+          const label = item.querySelector('strong');
+          return {
+            label: label.textContent,
+            details: item.textContent.replace(label.textContent, ''),
+            layout: getColumnItemLayout(
+              label.textContent,
+              item.textContent.replace(label.textContent, ''),
+              contentWidth,
+              10 * scale,
+              true
+            ),
+            after: 1.5
+          };
+        });
+        const educationItems = Array.from(educationSection.querySelectorAll('li'), (item) => {
+          const label = item.querySelector('strong');
+          const details = item.textContent.replace(label ? label.textContent : '', '').trim();
+          const itemLabel = label ? label.textContent : details;
+          const itemDetails = label ? details : '';
+          return {
+            layout: getColumnItemLayout(itemLabel, itemDetails, contentWidth, 10 * scale, true),
+            after: 2.5
+          };
+        });
+        const measureItems = (items) => items.reduce((height, item) => {
+          const lineCount = Math.max(1, item.layout.detailLines.length);
+          return height + lineCount * 10 * scale * 0.3528 * lineHeightFactor + item.after;
+        }, 0);
+        ensureSpace(12 + measureItems(skillsItems));
+        addSectionHeading(skillsSection.querySelector('h2').textContent);
+        skillsItems.forEach((item) => {
+          y = drawColumnItem(item.layout, margin, y, { blockWrap: true, after: item.after });
+        });
+        y += 4;
+        ensureSpace(12 + measureItems(educationItems));
+        addSectionHeading(educationSection.querySelector('h2').textContent);
+        educationItems.forEach((item) => {
+          y = drawColumnItem(item.layout, margin, y, { blockWrap: true, after: item.after });
+        });
+        y += 4;
+
+        const languageSection = atsView.querySelector(':scope > section:last-child');
+        const languageItems = Array.from(languageSection.querySelectorAll('.language-item'));
+        const languageColumnGap = 6;
+        const languageColumnWidth = (contentWidth - languageColumnGap * (languageItems.length - 1)) / languageItems.length;
+        const languageFontSize = 10 * scale;
+        const languageLineHeight = languageFontSize * 0.3528 * lineHeightFactor;
+        const languageLevels = languageItems.map((item) => {
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(languageFontSize);
+          return pdf.splitTextToSize(cleanText(item.querySelector('span').textContent), languageColumnWidth);
+        });
+        const languageLineCount = Math.max(1, ...languageLevels.map((lines) => lines.length));
+        const languageBlockHeight = 13 + languageLineHeight * (languageLineCount + 1) + 3;
+        ensureSpace(11 + languageBlockHeight);
+        addSectionHeading(languageSection.querySelector('h2').textContent);
+        const languageY = y;
+        languageItems.forEach((item, index) => {
+          const x = margin + index * (languageColumnWidth + languageColumnGap);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(languageFontSize);
+          pdf.setTextColor(23, 36, 51);
+          pdf.text(cleanText(item.querySelector('strong').textContent), x, languageY);
+          pdf.setFont('helvetica', 'normal');
+          pdf.setTextColor(35, 48, 63);
+          pdf.text(languageLevels[index], x, languageY + languageLineHeight);
+        });
+        y += languageLineHeight * (languageLineCount + 1) + 2;
+
+        return pdf;
+        };
+        // Keep body text at or above 10 pt while choosing the largest two-page layout.
+        let selected = null;
+        for (const scale of [1.06, 1.03, 1.0]) {
+          const candidate = render(scale);
+          if (candidate.internal.getNumberOfPages() === 2) {
+            selected = candidate;
+            break;
+          }
         }
-      }, 300);
+        if (!selected) throw new Error('Current CV content cannot be fitted to two pages within the configured typography range.');
+        const pdf = selected;
+        const language = isEnglish ? 'en' : 'de';
+        const pageCount = pdf.internal.getNumberOfPages();
+        const footerX = pdf.internal.pageSize.getWidth() - 15;
+        const pageNumberY = pdf.internal.pageSize.getHeight() - 15;
+        for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
+          pdf.setPage(pageNumber);
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(9.5);
+          pdf.setTextColor(130, 142, 155);
+          pdf.text(`${pageNumber} / ${pageCount}`, footerX, pageNumberY, { align: 'right' });
+        }
+        pdf.save(`Xiaoman_Zhang_CV_${language}.pdf`);
+        showToast(isEnglish
+          ? `ATS PDF downloaded (${pageCount} pages).`
+          : `ATS-PDF heruntergeladen (${pageCount} Seiten).`);
+      } catch (error) {
+        console.error('Unable to generate ATS PDF:', error);
+        showToast(isEnglish ? 'PDF generation failed. Please try again.' : 'PDF-Erstellung fehlgeschlagen. Bitte erneut versuchen.');
+      }
     }
 
     function showToast(message) {
