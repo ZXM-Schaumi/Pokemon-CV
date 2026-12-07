@@ -1144,20 +1144,34 @@
           document.getElementById('ats-email-address').textContent
         ];
         const linkedinUrl = atsView.querySelector('a[href*="linkedin.com"]').href;
-        addText(contactItems.join('  |  '), { fontSize: 10 * scale, color: [67, 85, 104], after: 1 });
-        const linkedinPrefix = 'LinkedIn: ';
-        const linkedinFontSize = 10 * scale;
+        const linkedinLabel = 'LinkedIn';
+        const interactiveCvLabel = isEnglish ? 'Interactive CV' : 'Interaktiver CV';
+        const interactiveCvUrl = 'https://pokemon-cv.vercel.app/';
+        const contactFontSize = 9.5 * scale;
         pdf.setFont('helvetica', 'normal');
-        pdf.setFontSize(linkedinFontSize);
-        const linkedinWidth = pdf.getTextWidth(linkedinUrl);
-        ensureSpace(linkedinFontSize * 0.3528 * lineHeightFactor);
-        pdf.setTextColor(67, 85, 104);
-        pdf.text(linkedinPrefix, margin, y);
-        const linkedinX = margin + pdf.getTextWidth(linkedinPrefix);
-        pdf.setTextColor(49, 87, 121);
-        pdf.text(linkedinUrl, linkedinX, y);
-        pdf.link(linkedinX, y - 3, linkedinWidth, 4.5, { url: linkedinUrl });
-        y += linkedinFontSize * 0.3528 * lineHeightFactor + 4;
+        pdf.setFontSize(contactFontSize);
+        const separator = ' | ';
+        const separatorWidth = pdf.getTextWidth(separator);
+        const contactSegments = [
+          ...contactItems.map((text) => ({ text })),
+          { text: linkedinLabel, url: linkedinUrl },
+          { text: interactiveCvLabel, url: interactiveCvUrl }
+        ];
+        ensureSpace(contactFontSize * 0.3528 * lineHeightFactor);
+        let contactX = margin;
+        contactSegments.forEach((segment, index) => {
+          if (index > 0) {
+            pdf.setTextColor(67, 85, 104);
+            pdf.text(separator, contactX, y);
+            contactX += separatorWidth;
+          }
+          const segmentWidth = pdf.getTextWidth(segment.text);
+          pdf.setTextColor(segment.url ? 49 : 67, segment.url ? 87 : 85, segment.url ? 121 : 104);
+          pdf.text(segment.text, contactX, y);
+          if (segment.url) pdf.link(contactX, y - 3, segmentWidth, 4.5, { url: segment.url });
+          contactX += segmentWidth;
+        });
+        y += contactFontSize * 0.3528 * lineHeightFactor + 4;
         pdf.setDrawColor(184, 197, 209);
         pdf.setLineWidth(0.7);
         pdf.line(margin, y, pageWidth - margin, y);
