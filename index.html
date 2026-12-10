@@ -82,7 +82,10 @@
       #ats-view h2 { font-weight: 700 !important; }
       #ats-view article > div:first-child > span { white-space: nowrap; border-radius: 2px; }
       #ats-view ul { list-style: none; }
-      #ats-view > section:last-child > div { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 3mm !important; }
+      #ats-view #ats-bottom-grid { display: grid !important; grid-template-columns: 1fr 2.2fr; gap: 6mm !important; }
+      #ats-view #ats-bottom-grid section { margin: 0 !important; }
+      #ats-view #ats-languages > div { display: grid !important; grid-template-columns: 1fr; gap: 1.8mm !important; }
+      #ats-view #ats-volunteering article:last-child { margin-bottom: 0 !important; }
       #ats-view .language-item { display: flex !important; flex-direction: column; }
       #ats-view > div.grid > section { break-inside: avoid; }
       #ats-view a { text-decoration: none !important; }
@@ -418,7 +421,7 @@
       </section>
 
       <!-- BERUFSERFAHRUNG -->
-      <section class="mb-8 space-y-6">
+      <section id="ats-experience" class="mb-8 space-y-6">
         <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider border-b border-slate-800 pb-2 mb-3">
           BERUFSERFAHRUNG
         </h2>
@@ -577,17 +580,50 @@
 
       </div>
 
-      <!-- SPRACHEN -->
-      <section>
-        <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider border-b border-slate-800 pb-2 mb-3">
-          SPRACHEN
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-sm text-slate-300">
-          <div class="language-item flex flex-col"><strong class="text-white">Deutsch:</strong><span>Muttersprache</span></div>
-          <div class="language-item flex flex-col"><strong class="text-white">Chinesisch:</strong><span>Muttersprache</span></div>
-          <div class="language-item flex flex-col"><strong class="text-white">Englisch:</strong><span>Verhandlungssicher (C1)</span></div>
-        </div>
-      </section>
+      <div id="ats-bottom-grid" class="grid grid-cols-1 md:grid-cols-[minmax(180px,0.8fr)_minmax(0,2.2fr)] gap-6 mb-8">
+        <!-- SPRACHEN -->
+        <section id="ats-languages" class="mb-0">
+          <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider border-b border-slate-800 pb-2 mb-3">
+            SPRACHEN
+          </h2>
+          <div class="grid grid-cols-1 gap-3 text-sm text-slate-300">
+            <div class="language-item flex flex-col"><strong class="text-white">Deutsch:</strong><span>Muttersprache</span></div>
+            <div class="language-item flex flex-col"><strong class="text-white">Chinesisch:</strong><span>Muttersprache</span></div>
+            <div class="language-item flex flex-col"><strong class="text-white">Englisch:</strong><span>Verhandlungssicher (C1)</span></div>
+          </div>
+        </section>
+
+        <!-- EHRENAMT & ENGAGEMENT -->
+        <section id="ats-volunteering" class="mb-0 space-y-4">
+          <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider border-b border-slate-800 pb-2 mb-3">
+            EHRENAMT &amp; ENGAGEMENT
+          </h2>
+          <article class="keyword-item" data-compact="true">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-start gap-2 mb-1.5">
+              <h3 class="font-bold text-base text-white">Verbandsschiedsrichterin Tischtennis – Berliner Tisch-Tennis Verband e.V. (BTTV)</h3>
+              <span
+                class="shrink-0 text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">02/2024
+                – heute</span>
+            </div>
+            <p class="hidden text-xs text-slate-400 mb-2 font-medium"></p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Regelkonforme Spiel- und Turnierleitung im offiziellen Wettkampfbetrieb, neutrale Entscheidungsfindung unter Zeitdruck sowie Konfliktmoderation; gezielte Weiterqualifizierung zur Nationalen Schiedsrichterin (DTTB).
+            </p>
+          </article>
+          <article class="keyword-item" data-compact="true">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-start gap-2 mb-1.5">
+              <h3 class="font-bold text-base text-white">Event Volunteer – Media &amp; Information / Mixed Zone (ITTF, WTT &amp; DTTB)</h3>
+              <span
+                class="shrink-0 text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">2017
+                – 2020</span>
+            </div>
+            <p class="hidden text-xs text-slate-400 mb-2 font-medium"></p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Mehrfache Einsätze bei internationalen Tischtennis-Großevents (u. a. World Table Tennis Championships, World Cup, German Open, Austrian Open, WTT Champions Frankfurt): Durchführung, Audio-Aufnahme, Übersetzung und Übergabe verschriftlichter Athleten-Interviews in der Mixed Zone / After-Play Zone an den Teamlead für DTTB- und Medienkanäle sowie mehrsprachige Betreuung an Infotheke und Pressebereich (DE/CN/EN).
+            </p>
+          </article>
+        </section>
+      </div>
 
     </div>
 
@@ -620,7 +656,8 @@
           experience: 'BERUFSERFAHRUNG',
           skills: 'FÄHIGKEITEN & METHODEN',
           education: 'AUSBILDUNG & ZERTIFIZIERUNGEN',
-          languages: 'SPRACHEN'
+          languages: 'SPRACHEN',
+          volunteering: 'EHRENAMT & ENGAGEMENT'
         }
       },
       en: {
@@ -648,7 +685,8 @@
           experience: 'PROFESSIONAL EXPERIENCE',
           skills: 'SKILLS & METHODS',
           education: 'EDUCATION & CERTIFICATIONS',
-          languages: 'LANGUAGES'
+          languages: 'LANGUAGES',
+          volunteering: 'VOLUNTEERING & ENGAGEMENT'
         }
       }
     };
@@ -661,7 +699,7 @@
           'Personal Sabbatical – Legal Guardianship & Estate Matters',
           '',
           [
-            'Completed court-appointed voluntary legal guardianship as well as cross-border administrative, power-of-attorney, and estate matters (DE/CN).',
+            'Completed court-appointed voluntary legal guardianship as well as cross-border administrative, power-of-attorney, and estate matters (DE/CN).'
           ]
         ],
         [
@@ -739,6 +777,18 @@
         '<strong class="text-white">German:</strong> <span>Native</span>',
         '<strong class="text-white">Chinese:</strong> <span>Native</span>',
         '<strong class="text-white">English:</strong> <span>Business fluent (C1)</span>'
+      ],
+      volunteering: [
+        {
+          title: 'Regional Table Tennis Umpire – Berlin Table Tennis Association (BTTV)',
+          dates: '02/2024 – Present',
+          description: 'Officiating official league and tournament matches, impartial decision-making under time pressure, and on-court conflict management; actively pursuing National Umpire (DTTB) qualification.'
+        },
+        {
+          title: 'Event Volunteer – Media & Information / Mixed Zone (ITTF, WTT & DTTB)',
+          dates: '2017 – 2020',
+          description: 'Multiple assignments at major international table tennis events (incl. World Table Tennis Championships, World Cup, German Open, Austrian Open, WTT Champions Frankfurt): conducted, audio-recorded, translated, and handed over transcribed athlete interviews in the mixed zone / after-play zone to the team lead for DTTB and media channels, alongside multilingual support at the information desk and press area (DE/CN/EN).'
+        }
       ]
     };
 
@@ -842,14 +892,19 @@
     const germanContent = {
       profile: document.getElementById('trainer-profile-text').textContent.trim(),
       summary: document.querySelector('#ats-view section p').innerHTML.trim(),
-      roles: Array.from(document.querySelectorAll('#ats-view article')).map((article) => ({
+      roles: Array.from(document.querySelectorAll('#ats-experience article')).map((article) => ({
         title: article.querySelector('h3').textContent,
         company: article.querySelector('p') ? article.querySelector('p').textContent.trim() : '',
         bullets: Array.from(article.querySelectorAll('li'), (item) => item.innerHTML)
       })),
       skills: Array.from(document.querySelectorAll('#ats-view .grid > section:first-child > div > div'), (item) => item.innerHTML),
       education: Array.from(document.querySelectorAll('#ats-view .grid > section:last-child li'), (item) => item.innerHTML),
-      languages: Array.from(document.querySelectorAll('#ats-view > section:last-child .language-item'), (item) => item.innerHTML)
+      languages: Array.from(document.querySelectorAll('#ats-languages .language-item'), (item) => item.innerHTML),
+      volunteering: Array.from(document.querySelectorAll('#ats-volunteering article')).map((article) => ({
+        title: article.querySelector('h3').textContent,
+        dates: article.querySelector('span').textContent,
+        description: article.querySelector('p:not(.hidden)').textContent.trim()
+      }))
     };
 
     function renderBulletList(ulElement, bullets) {
@@ -917,7 +972,7 @@
       if (isEnglish) {
         document.getElementById('trainer-profile-text').textContent = englishContent.profile;
         document.querySelector('#ats-view section p').innerHTML = englishContent.summary;
-        document.querySelectorAll('#ats-view article').forEach((article, index) => {
+        document.querySelectorAll('#ats-experience article').forEach((article, index) => {
           const role = englishContent.roles[index];
           article.querySelector('h3').textContent = role[0];
           const companyEl = article.querySelector('p');
@@ -929,11 +984,18 @@
         });
         document.querySelectorAll('#ats-view .grid > section:first-child > div > div').forEach((item, index) => { item.innerHTML = englishContent.skills[index]; });
         document.querySelectorAll('#ats-view .grid > section:last-child li').forEach((item, index) => { item.innerHTML = englishContent.education[index]; });
-        document.querySelectorAll('#ats-view > section:last-child .language-item').forEach((item, index) => { item.innerHTML = englishContent.languages[index]; });
+        document.querySelectorAll('#ats-languages .language-item').forEach((item, index) => { item.innerHTML = englishContent.languages[index]; });
+        document.querySelectorAll('#ats-volunteering article').forEach((article, index) => {
+          const entry = englishContent.volunteering[index];
+          if (!entry) return;
+          article.querySelector('h3').textContent = entry.title;
+          article.querySelector('span').textContent = entry.dates;
+          article.querySelector('p:not(.hidden)').textContent = entry.description;
+        });
       } else {
         document.getElementById('trainer-profile-text').textContent = germanContent.profile;
         document.querySelector('#ats-view section p').innerHTML = germanContent.summary;
-        document.querySelectorAll('#ats-view article').forEach((article, index) => {
+        document.querySelectorAll('#ats-experience article').forEach((article, index) => {
           const role = germanContent.roles[index];
           article.querySelector('h3').textContent = role.title;
           const companyEl = article.querySelector('p');
@@ -945,7 +1007,14 @@
         });
         document.querySelectorAll('#ats-view .grid > section:first-child > div > div').forEach((item, index) => { item.innerHTML = germanContent.skills[index]; });
         document.querySelectorAll('#ats-view .grid > section:last-child li').forEach((item, index) => { item.innerHTML = germanContent.education[index]; });
-        document.querySelectorAll('#ats-view > section:last-child .language-item').forEach((item, index) => { item.innerHTML = germanContent.languages[index]; });
+        document.querySelectorAll('#ats-languages .language-item').forEach((item, index) => { item.innerHTML = germanContent.languages[index]; });
+        document.querySelectorAll('#ats-volunteering article').forEach((article, index) => {
+          const entry = germanContent.volunteering[index];
+          if (!entry) return;
+          article.querySelector('h3').textContent = entry.title;
+          article.querySelector('span').textContent = entry.dates;
+          article.querySelector('p:not(.hidden)').textContent = entry.description;
+        });
       }
       try {
         localStorage.setItem('resume-language', language);
@@ -1246,7 +1315,7 @@
         addSectionHeading(summarySection.querySelector('h2').textContent, summaryHeight);
         addRichText(summaryParagraph, { fontSize: bodyFontSize, after: 2.5 });
 
-        const experienceSection = atsView.querySelectorAll(':scope > section')[1];
+        const experienceSection = document.getElementById('ats-experience');
         const articles = Array.from(experienceSection.querySelectorAll('article'));
         const roleLayouts = articles.map((article) => {
           const title = article.querySelector('h3').textContent;
@@ -1375,7 +1444,7 @@
         });
         y += 3.2;
 
-        const languageSection = atsView.querySelector(':scope > section:last-child');
+        const languageSection = atsView.querySelector('#ats-languages');
         const languageItems = Array.from(languageSection.querySelectorAll('.language-item'));
         const languageColumnGap = 6;
         const languageColumnWidth = (contentWidth - languageColumnGap * (languageItems.length - 1)) / languageItems.length;
@@ -1403,11 +1472,48 @@
         });
         y += languageLineHeight * (languageLineCount + 1) + 2;
 
+        const volunteeringSection = atsView.querySelector('#ats-volunteering');
+        const volunteeringArticles = Array.from(volunteeringSection.querySelectorAll('article'));
+        const volunteeringFontSize = 10.4 * scale;
+        const volunteeringLayouts = volunteeringArticles.map((article) => {
+          const title = article.querySelector('h3').textContent;
+          const dates = article.querySelector('span').textContent;
+          const descEl = article.querySelector('p:not(.hidden)');
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(9.5 * scale);
+          const dateWidth = pdf.getTextWidth(cleanText(dates)) + 4;
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(volunteeringFontSize);
+          const titleLines = pdf.splitTextToSize(cleanText(title), contentWidth - dateWidth - 5);
+          const titleHeight = titleLines.length * volunteeringFontSize * 0.3528 * lineHeightFactor + 1.2;
+          const descHeight = getRichTextLines(descEl, bodyFontSize, contentWidth).length * bodyLineHeight + 2.2;
+          return { titleLines, dates, dateWidth, descEl, height: titleHeight + descHeight };
+        });
+        const firstVolHeight = volunteeringLayouts[0] ? volunteeringLayouts[0].height : 0;
+        addSectionHeading(volunteeringSection.querySelector('h2').textContent, firstVolHeight);
+        volunteeringLayouts.forEach((entry, index) => {
+          ensureSpace(entry.height);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(volunteeringFontSize);
+          pdf.setTextColor(23, 36, 51);
+          pdf.text(entry.titleLines, margin, y);
+          const dateX = pageWidth - margin - entry.dateWidth;
+          pdf.setFillColor(237, 242, 246);
+          pdf.setDrawColor(184, 197, 209);
+          pdf.roundedRect(dateX, y - 3.9, entry.dateWidth, 5.8, 1, 1, 'FD');
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(9.5 * scale);
+          pdf.setTextColor(49, 87, 121);
+          pdf.text(cleanText(entry.dates), dateX + entry.dateWidth / 2, y, { align: 'center' });
+          y += entry.titleLines.length * volunteeringFontSize * 0.3528 * lineHeightFactor + 1.2;
+          addRichText(entry.descEl, { fontSize: bodyFontSize, after: index < volunteeringLayouts.length - 1 ? 2.2 : 1.0 });
+        });
+
         return pdf;
         };
         // Prefer body text at or above 10 pt, with graceful fallback to keep a reliable two-page layout.
         let selected = null;
-        for (const scale of [1.04, 1.0, 0.98, 0.96, 0.94, 0.92, 0.90, 0.88]) {
+        for (const scale of [1.04, 1.0, 0.98, 0.96, 0.94, 0.92, 0.90, 0.88, 0.86, 0.84]) {
           const candidate = render(scale);
           if (candidate.internal.getNumberOfPages() === 2) {
             selected = candidate;
